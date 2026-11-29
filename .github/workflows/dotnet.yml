@@ -201,28 +201,28 @@ jobs:
             layouts: fused
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-not-trait Layout=split-only
             min-passed: 180
-            timeout: 90
+            timeout: 180
           - name: typed-decisions-split
             cache: typed-decisions
             checkpoints: typed-decisions
             layouts: split
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-trait Layout=split-only --filter-trait Layout=any
             min-passed: 105
-            timeout: 90
+            timeout: 180
           - name: english-fused
             cache: english
             checkpoints: english
             layouts: fused
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-not-trait Layout=split-only
             min-passed: 175
-            timeout: 75
+            timeout: 180
           - name: english-split
             cache: english
             checkpoints: english
             layouts: split
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-trait Layout=split-only --filter-trait Layout=any
             min-passed: 100
-            timeout: 75
+            timeout: 180
           # The router end-to-end tests load english and multilingual side by side; they have
           # no layout parameter, so LAYA_TEST_LAYOUTS stays unset.
           - name: router
@@ -231,21 +231,21 @@ jobs:
             layouts: ""
             filter: --filter-class Laya.Tests.RouterEndToEndTests
             min-passed: 1
-            timeout: 45
+            timeout: 180
           - name: multilingual-fused
             cache: multilingual
             checkpoints: multilingual
             layouts: fused
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-not-trait Layout=split-only
             min-passed: 255
-            timeout: 40
+            timeout: 180
           - name: multilingual-split
             cache: multilingual
             checkpoints: multilingual
             layouts: split
             filter: --filter-class Laya.Tests.PredictParityTests Laya.Tests.TokenizerParityTests Laya.Tests.ShapeSweepTests Laya.Tests.ShortlistEndToEndTests --filter-trait Layout=split-only --filter-trait Layout=any
             min-passed: 105
-            timeout: 40
+            timeout: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # So the runner's speed can be read from the log: the same job has run at twice the
