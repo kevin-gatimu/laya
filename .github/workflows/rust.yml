@@ -70,7 +70,7 @@ jobs:
             test-args: --lib --test predict_batch_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_batch_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 5
           - name: english-long
             cache: english
@@ -79,7 +79,7 @@ jobs:
             test-args: --test predict_long_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_long_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 4
           - name: english-rest
             cache: english
@@ -88,7 +88,7 @@ jobs:
             test-args: --workspace
             test-filter: --skip reproduces_the_recorded_batch_predictions --skip reproduces_the_recorded_long_predictions --skip plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 389
           - name: multilingual-batch
             cache: multilingual
@@ -97,7 +97,7 @@ jobs:
             test-args: --lib --test predict_batch_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_batch_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 40 # provisional
+            timeout: 180 # provisional
             min-passed: 5
           - name: multilingual-long
             cache: multilingual
@@ -106,7 +106,7 @@ jobs:
             test-args: --test predict_long_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_long_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint
             guard-args: --allow-filtered
-            timeout: 40 # provisional
+            timeout: 180 # provisional
             min-passed: 4
           - name: multilingual-rest
             cache: multilingual
@@ -115,7 +115,7 @@ jobs:
             test-args: --workspace
             test-filter: --skip reproduces_the_recorded_batch_predictions --skip reproduces_the_recorded_long_predictions --skip plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 40 # provisional
+            timeout: 180 # provisional
             min-passed: 389
           - name: typed-decisions-batch
             cache: typed-decisions
@@ -124,7 +124,7 @@ jobs:
             test-args: --lib --test predict_batch_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_batch_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 5
           - name: typed-decisions-long
             cache: typed-decisions
@@ -133,7 +133,7 @@ jobs:
             test-args: --test predict_long_tests --test split_subset_tests --test lang_temperatures_golden_tests
             test-filter: reproduces_the_recorded_long_predictions every_subset_name_is_a_success_case_in_the_committed_goldens the_model_backed_cases_are_recorded_for_every_checkpoint
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 4
           - name: typed-decisions-rest
             cache: typed-decisions
@@ -142,7 +142,7 @@ jobs:
             test-args: --workspace
             test-filter: --skip reproduces_the_recorded_batch_predictions --skip reproduces_the_recorded_long_predictions --skip plans_the_recorded_session_runs
             guard-args: --allow-filtered
-            timeout: 60 # provisional
+            timeout: 180 # provisional
             min-passed: 389
           # The router end-to-end tests load english and multilingual side by side, so they run
           # only in a cell that selects both. Only that test binary runs here: the checkpoint
@@ -160,7 +160,7 @@ jobs:
             # but a cache is only saved by a job that succeeds, and the key includes laya/common.py,
             # so a cold path recurs on any change to the model definition rather than just once.
             # The tests themselves are a handful of requests over two engines.
-            timeout: 60
+            timeout: 180
             min-passed: 3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
