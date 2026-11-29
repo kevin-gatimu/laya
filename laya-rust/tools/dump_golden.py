@@ -893,17 +893,17 @@ def run_checkpoint(onnx_dir: str, out_dir: str, families=None) -> int:
     # Calibration files and histogram binning, appended last for the same reason. The shared agent and shims have the
     # file reset by the next case; this puts the checkpoint's own temperatures back for whatever runs after.
     for cases, expects_error in ((CALIBRATION_CASES, False),):
-        for case in cases:
+        for case in cases if "standard" in families else ():
             rec = (record_error_case if expects_error else record_case)(agent, case)
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                           "expects_error": expects_error})
-    for case in CALIBRATION_BATCH_CASES:
+    for case in CALIBRATION_BATCH_CASES if wanted("batch", False) else ():
         rec = record_batch_case(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                       "expects_error": False, "kind": "batch"})
-    for case in CALIBRATION_LONG_CASES:
+    for case in CALIBRATION_LONG_CASES if wanted("long", False) else ():
         rec = record_long_case(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
@@ -912,25 +912,25 @@ def run_checkpoint(onnx_dir: str, out_dir: str, families=None) -> int:
 
     # Question-level `option_order`, appended after everything above so index.json's diff stays a pure
     # append. Same kinds as their plain counterparts, so the existing parity tests pick them up.
-    for case in OPTION_ORDER_CASES + OPTION_ORDER_ERROR_CASES:
+    for case in OPTION_ORDER_CASES + OPTION_ORDER_ERROR_CASES if "standard" in families else ():
         expects_error = case in OPTION_ORDER_ERROR_CASES
         rec = (record_error_case if expects_error else record_case)(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                       "expects_error": expects_error})
-    for case in OPTION_ORDER_SHORTLIST_CASES:
+    for case in OPTION_ORDER_SHORTLIST_CASES if "standard" in families else ():
         rec = record_shortlist_case(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                       "expects_error": False, "kind": "shortlist"})
     for cases, expects_error in ((OPTION_ORDER_LONG_CASES, False), (OPTION_ORDER_LONG_ERROR_CASES, True)):
-        for case in cases:
+        for case in cases if wanted("long", expects_error) else ():
             rec = record_long_case(agent, case, expects_error)
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                           "expects_error": expects_error, "kind": "long"})
     for cases, expects_error in ((OPTION_ORDER_BATCH_CASES, False), (OPTION_ORDER_BATCH_ERROR_CASES, True)):
-        for case in cases:
+        for case in cases if wanted("batch", expects_error) else ():
             rec = record_batch_case(agent, case, expects_error)
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
@@ -939,20 +939,20 @@ def run_checkpoint(onnx_dir: str, out_dir: str, families=None) -> int:
     # Custom noul `labels`, appended after the option_order cases for the same reason. `describe_questions`
     # needs no change: `Agent._to_internal` copies `labels` into the internal question, and `render_options`
     # and `build_sequence` read them from there, so `options` / `input_ids` / `markers` are the labelled text.
-    for case in NOUL_LABELS_CASES + NOUL_LABELS_ERROR_CASES:
+    for case in NOUL_LABELS_CASES + NOUL_LABELS_ERROR_CASES if "standard" in families else ():
         expects_error = case in NOUL_LABELS_ERROR_CASES
         rec = (record_error_case if expects_error else record_case)(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                       "expects_error": expects_error})
     for cases, expects_error in ((NOUL_LABELS_LONG_CASES, False), (NOUL_LABELS_LONG_ERROR_CASES, True)):
-        for case in cases:
+        for case in cases if wanted("long", expects_error) else ():
             rec = record_long_case(agent, case, expects_error)
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                           "expects_error": expects_error, "kind": "long"})
     for cases, expects_error in ((NOUL_LABELS_BATCH_CASES, False), (NOUL_LABELS_BATCH_ERROR_CASES, True)):
-        for case in cases:
+        for case in cases if wanted("batch", expects_error) else ():
             rec = record_batch_case(agent, case, expects_error)
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
@@ -961,12 +961,12 @@ def run_checkpoint(onnx_dir: str, out_dir: str, families=None) -> int:
     # predict_tournament, appended after the custom noul labels for the same reason (index.json stays a pure
     # append). `kind: "tournament"` keeps the plain parity tests off them: `result` is the final call's, over
     # finalists, and `calls` holds the rounds.
-    for case in TOURNAMENT_CASES:
+    for case in TOURNAMENT_CASES if "standard" in families else ():
         rec = record_tournament_case(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],
                       "expects_error": False, "kind": "tournament"})
-    for case in TOURNAMENT_ERROR_CASES:
+    for case in TOURNAMENT_ERROR_CASES if "standard" in families else ():
         rec = record_tournament_error_case(agent, case)
         dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
         index.append({"name": case["name"], "file": "case_%s.json" % case["name"],

@@ -269,8 +269,9 @@ class FamilyFilterTests(unittest.TestCase):
         with contextlib.ExitStack() as stack, contextlib.redirect_stdout(io.StringIO()):
             stack.enter_context(patch.object(dump, "build_agent", return_value=agent))
             stack.enter_context(patch.object(dump, "self_check", return_value={}))
-            for name in ["record_case", "record_error_case", "record_shortlist_case",
-                         "record_long_case", "record_batch_case", "build_repr_probe"]:
+            # Every recorder, so a case family added later (tournament, calibration, ...) is stubbed too.
+            recorders = sorted(n for n in vars(dump) if n.startswith("record_") and callable(getattr(dump, n)))
+            for name in recorders + ["build_repr_probe"]:
                 stack.enter_context(patch.object(dump, name, side_effect=stub))
             dump.run_checkpoint(str(self.tmp_dir / "onnx"), str(out), families)
         with open(out / "index.json", encoding="utf-8") as f:
