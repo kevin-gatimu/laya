@@ -256,9 +256,9 @@ jobs:
           key: rust-${{ runner.os }}-${{ hashFiles('laya-rust/Cargo.lock') }}
       # The tokenizers sit under onnx-stub/<checkpoint>, where regen_golden.py --stub staged them.
       # The test files that read the stub goldens run whole, with the library tests: the ones that read them are
-      # parity_stub_tests (the replays of every family), shortlist_end_to_end_tests, min_confidence_tests,
-      # golden_questions_tests, collator_tests, tokenizer_parity_tests, lang_temperatures_golden_tests and the library's
-      # plans_the_recorded_session_runs.
+      # parity_stub_tests (the replays of every family), hooks_stub_tests, shortlist_end_to_end_tests,
+      # min_confidence_tests, golden_questions_tests, collator_tests, tokenizer_parity_tests,
+      # lang_temperatures_golden_tests and the library's plans_the_recorded_session_runs.
       - name: Replay the stub goldens
         working-directory: laya-rust
         shell: bash
@@ -267,12 +267,12 @@ jobs:
           LAYA_TEST_CHECKPOINTS: english multilingual typed-decisions
         run: |
           set -o pipefail
-          cargo test --features parity-stub --locked --lib --test parity_stub_tests --test shortlist_end_to_end_tests --test min_confidence_tests --test golden_questions_tests --test collator_tests --test tokenizer_parity_tests --test lang_temperatures_golden_tests -- --nocapture --test-threads=1 2>&1 | tee cargo-test.log
+          cargo test --features parity-stub --locked --lib --test parity_stub_tests --test hooks_stub_tests --test shortlist_end_to_end_tests --test min_confidence_tests --test golden_questions_tests --test collator_tests --test tokenizer_parity_tests --test lang_temperatures_golden_tests -- --nocapture --test-threads=1 2>&1 | tee cargo-test.log
       # A missing tokenizer or golden prints `skip:`, which the guard rejects. The floor is this cell's own: the
       # executed count of the command above.
       - name: No stub test was skipped
         if: ${{ success() }}
-        run: python laya-rust/tools/check_test_skips.py laya-rust/cargo-test.log --min-passed 140
+        run: python laya-rust/tools/check_test_skips.py laya-rust/cargo-test.log --min-passed 203
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ failure() }}
         with:
