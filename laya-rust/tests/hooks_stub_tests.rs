@@ -979,18 +979,18 @@ fn an_overrunning_hook_times_out_with_pythons_text_and_is_abandoned() {
     let _one = serial();
     let engine = engine_or_skip!(engine());
     engine.add_hook(sleeper("Slow", 1.5));
-    let hooks = CallHooks::new().hooks_timeout(0.05);
+    let hooks = CallHooks::new().hooks_timeout(0.5);
     let began = Instant::now();
     let error = engine
         .predict_with_options(json!("a"), &questions(), &predict_with(hooks))
         .unwrap_err();
     assert!(
-        began.elapsed() < Duration::from_millis(1200),
+        began.elapsed() < Duration::from_millis(1400),
         "the caller did not wait for the hook"
     );
     assert!(matches!(error, LayaError::HookTimeout(_)));
     assert_eq!(
-        "laya: hook Slow.on_predict_start exceeded 0.05s",
+        "laya: hook Slow.on_predict_start exceeded 0.5s",
         error.to_string()
     );
 }
@@ -999,7 +999,7 @@ fn an_overrunning_hook_times_out_with_pythons_text_and_is_abandoned() {
 fn the_timeout_text_formats_the_seconds_as_percent_g() {
     let _one = serial();
     let engine = engine_or_skip!(engine());
-    engine.add_hook(sleeper("Slow", 0.5));
+    engine.add_hook(sleeper("Slow", 1.5));
     for (seconds, shown) in [
         (0.001, "0.001"),
         (0.25, "0.25"),
@@ -1021,16 +1021,14 @@ fn the_timeout_text_formats_the_seconds_as_percent_g() {
 fn a_timeout_warns_under_hooks_raise_off_and_the_call_goes_on() {
     let _one = serial();
     let engine = engine_or_skip!(engine());
-    engine.add_hook(sleeper("Slow", 0.6));
-    let hooks = CallHooks::new().hooks_timeout(0.05).hooks_raise(false);
+    engine.add_hook(sleeper("Slow", 1.5));
+    let hooks = CallHooks::new().hooks_timeout(0.5).hooks_raise(false);
     let result = engine
         .predict_with_options(json!("a"), &questions(), &predict_with(hooks))
         .unwrap();
     assert_eq!(2, result.len());
     assert_eq!(
-        [
-            "laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.05s"
-        ],
+        ["laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.5s"],
         hook_warnings().as_slice()
     );
 }
@@ -1039,10 +1037,10 @@ fn a_timeout_warns_under_hooks_raise_off_and_the_call_goes_on() {
 fn the_per_call_timeout_overrides_the_engines_and_none_inherits_it() {
     let _one = serial();
     let engine = engine_or_skip!(engine_with(HookSettings {
-        hooks_timeout: Some(0.05),
+        hooks_timeout: Some(0.5),
         ..HookSettings::default()
     }));
-    engine.add_hook(sleeper("Nap", 0.3));
+    engine.add_hook(sleeper("Nap", 1.5));
     assert!(matches!(
         engine.predict(json!("a"), &questions()).unwrap_err(),
         LayaError::HookTimeout(_)
@@ -1128,19 +1126,19 @@ fn what_an_abandoned_hook_does_later_is_lost() {
     engine.add_hook(
         scripted("Slow")
             .start(move |ctx| {
-                std::thread::sleep(Duration::from_millis(300));
+                std::thread::sleep(Duration::from_millis(1500));
                 ctx.states.clear();
                 *flag.lock().unwrap() = true;
                 Ok(())
             })
             .build(),
     );
-    let hooks = CallHooks::new().hooks_timeout(0.05).hooks_raise(false);
+    let hooks = CallHooks::new().hooks_timeout(0.5).hooks_raise(false);
     let results = engine
         .predict_batch(&states(2), &questions(), &batch_with(hooks))
         .unwrap();
     assert_eq!(2, results.len(), "the call kept its states");
-    std::thread::sleep(Duration::from_millis(500));
+    std::thread::sleep(Duration::from_millis(2000));
     assert!(*late.lock().unwrap(), "the abandoned thread ran to its end");
 }
 

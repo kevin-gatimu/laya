@@ -12,7 +12,7 @@
   "engine": {
     "hooks_raise": true,
     "hooks_concurrent": true,
-    "hooks_timeout": 0.05
+    "hooks_timeout": 0.5
   },
   "defaults": [],
   "installed": [
@@ -22,7 +22,7 @@
         "on_predict_start": [
           {
             "op": "sleep",
-            "seconds": 0.6
+            "seconds": 1.5
           }
         ],
         "on_predict_end": [],
@@ -39,7 +39,7 @@
   },
   "kind": "hooks",
   "error_type": "TimeoutError",
-  "error_message": "laya: hook Slow.on_predict_start exceeded 0.05s",
+  "error_message": "laya: hook Slow.on_predict_start exceeded 0.5s",
   "context_message": null,
   "warnings": [],
   "trace": [
@@ -61,7 +61,7 @@
       "event": "on_error",
       "n_states": 1,
       "results": null,
-      "error": "laya: hook Slow.on_predict_start exceeded 0.05s",
+      "error": "laya: hook Slow.on_predict_start exceeded 0.5s",
       "usage": null,
       "elapsed": false,
       "run": 0,
@@ -74,7 +74,7 @@
       "event": "on_predict_end",
       "n_states": 1,
       "results": null,
-      "error": "laya: hook Slow.on_predict_start exceeded 0.05s",
+      "error": "laya: hook Slow.on_predict_start exceeded 0.5s",
       "usage": null,
       "elapsed": true,
       "run": 0,

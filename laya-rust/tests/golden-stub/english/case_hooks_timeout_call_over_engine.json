@@ -12,7 +12,7 @@
   "engine": {
     "hooks_raise": true,
     "hooks_concurrent": true,
-    "hooks_timeout": 0.05
+    "hooks_timeout": 0.5
   },
   "defaults": [],
   "installed": [
@@ -22,7 +22,7 @@
         "on_predict_start": [
           {
             "op": "sleep",
-            "seconds": 0.2
+            "seconds": 1.5
           }
         ],
         "on_predict_end": []

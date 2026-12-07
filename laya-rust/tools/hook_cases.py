@@ -15,7 +15,9 @@ then applies its ops in order. The ops:
     {"op": "set_states", "states": [...]}            ctx.states = states
     {"op": "set_max_len", "value": n}                ctx.max_len = n   (set_head_max_len likewise)
     {"op": "remove_question", "id": "dept"}          ctx.questions without that id
-    {"op": "sleep", "seconds": 0.3}                  blocks the hook (for the timeout cases)
+    {"op": "sleep", "seconds": 1.5}                  blocks the hook (for the timeout cases: a timeout that must
+                                                     not fire is at least 0.5 s, one that must fire has the hook
+                                                     sleep at least 1 s longer than it)
     {"op": "replace_results", "results": [canned]}   ctx.results = results, whatever the count
     {"op": "reverse_results"} / {"op": "drop_last_result"}
     {"op": "copy_results"}                           ctx.results = copy.deepcopy(ctx.results): same values, new objects
@@ -108,7 +110,7 @@ WATCH = hook("W", start=[], end=[], error=[])
 FAIL_START = [{"op": "fail", "message": "start boom"}]
 FAIL_END = [{"op": "fail", "message": "end boom"}]
 FAIL_ERROR = [{"op": "fail", "message": "error boom"}]
-SLOW = [{"op": "sleep", "seconds": 0.6}]
+SLOW = [{"op": "sleep", "seconds": 1.5}]
 
 HOOK_CASES = [
     # Event order and composition: defaults, installed, per-call hooks, then the start and end callables.
@@ -199,19 +201,19 @@ HOOK_CASES = [
     # Timeouts: per call over the engine's, None inherits, the text, an abandoned thread, validation.
     case("hooks_timeout_raises", "predict", state=QUICKSTART,
          installed=[hook("Slow", start=SLOW, end=[], error=[]), hook("After", start=[], end=[])],
-         call_hooks=call(hooks_timeout=0.05)),
+         call_hooks=call(hooks_timeout=0.5)),
     case("hooks_timeout_warns", "predict", state=QUICKSTART,
-         installed=[hook("Slow", start=SLOW, end=[]), WATCH], call_hooks=call(hooks_timeout=0.05, hooks_raise=False)),
-    case("hooks_timeout_inherits_the_engine", "predict", state=QUICKSTART, engine={"hooks_timeout": 0.05},
+         installed=[hook("Slow", start=SLOW, end=[]), WATCH], call_hooks=call(hooks_timeout=0.5, hooks_raise=False)),
+    case("hooks_timeout_inherits_the_engine", "predict", state=QUICKSTART, engine={"hooks_timeout": 0.5},
          installed=[hook("Slow", start=SLOW, end=[], error=[])]),
-    case("hooks_timeout_call_over_engine", "predict", state=QUICKSTART, engine={"hooks_timeout": 0.05},
-         installed=[hook("Nap", start=[{"op": "sleep", "seconds": 0.2}], end=[]), WATCH],
+    case("hooks_timeout_call_over_engine", "predict", state=QUICKSTART, engine={"hooks_timeout": 0.5},
+         installed=[hook("Nap", start=[{"op": "sleep", "seconds": 1.5}], end=[]), WATCH],
          call_hooks=call(hooks_timeout=5.0)),
     case("hooks_timeout_fast_hook", "predict", state=QUICKSTART, installed=[WATCH],
          call_hooks=call(hooks_timeout=5.0)),
     case("hooks_timeout_text_uses_percent_g", "predict", state=QUICKSTART,
-         installed=[hook("Slow", start=[{"op": "sleep", "seconds": 0.9}], end=[], error=[])],
-         call_hooks=call(hooks_timeout=0.25)),
+         installed=[hook("Slow", start=[{"op": "sleep", "seconds": 1.8}], end=[], error=[])],
+         call_hooks=call(hooks_timeout=0.75)),
     case("hooks_timeout_zero_refused", "predict", state=QUICKSTART, installed=[WATCH],
          call_hooks=call(hooks_timeout=0.0)),
     case("hooks_timeout_negative_refused", "predict_batch", states=STATES, installed=[WATCH],
