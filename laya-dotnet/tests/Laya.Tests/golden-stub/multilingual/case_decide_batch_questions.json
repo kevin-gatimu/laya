@@ -1,0 +1,359 @@
+{
+  "name": "decide_batch_questions",
+  "kind": "decide_batch",
+  "options": {},
+  "details": false,
+  "states": [
+    "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account.",
+    "Thanks, the refund arrived and everything works now.",
+    {
+      "ticket": 4821,
+      "message": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account.",
+      "notes": "Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. Routine checks. "
+    },
+    [
+      {
+        "role": "assistant",
+        "content": "How can I help?"
+      },
+      {
+        "role": "user",
+        "content": "I was billed twice this month and nobody has answered."
+      }
+    ]
+  ],
+  "questions": {
+    "department": {
+      "type": "choice",
+      "instructions": "Which department should handle this?",
+      "criteria": {
+        "billing": "invoices, payments, double charges, refunds",
+        "technical": "bugs, outages, integration errors",
+        "account": "logins, seats, plan changes"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this request?",
+      "criteria": [
+        "not urgent",
+        "this week",
+        "today",
+        "drop everything"
+      ]
+    },
+    "churn_risk": {
+      "type": "noul",
+      "instructions": "The customer threatens to cancel the account."
+    },
+    "needs_human": {
+      "type": "noul",
+      "instructions": "This requires a human agent rather than an automated reply.",
+      "criteria": {
+        "false": "a template reply resolves it",
+        "true": "a person must intervene"
+      }
+    }
+  },
+  "result": [
+    {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": {
+          "billing": 0.9873,
+          "technical": 0.0003,
+          "account": 0.0124
+        },
+        "confidence": 0.9369,
+        "answer_confidence": 0.9873,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.9791,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.0004,
+          "1": 0.0203,
+          "2": 0.979,
+          "3": 0.0003
+        },
+        "confidence": 0.924,
+        "answer_confidence": 0.979,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    },
+    {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": {
+          "billing": 0.9873,
+          "technical": 0.0003,
+          "account": 0.0124
+        },
+        "confidence": 0.9369,
+        "answer_confidence": 0.9873,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.9791,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.0004,
+          "1": 0.0203,
+          "2": 0.979,
+          "3": 0.0003
+        },
+        "confidence": 0.924,
+        "answer_confidence": 0.979,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.0003,
+        "confidence": 0.9997,
+        "answer_confidence": 0.9997,
+        "action": {
+          "act_probability": 1.0
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    },
+    {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": {
+          "billing": 0.9873,
+          "technical": 0.0003,
+          "account": 0.0124
+        },
+        "confidence": 0.9369,
+        "answer_confidence": 0.9873,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.9791,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.0004,
+          "1": 0.0203,
+          "2": 0.979,
+          "3": 0.0003
+        },
+        "confidence": 0.924,
+        "answer_confidence": 0.979,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.0003,
+        "confidence": 0.9997,
+        "answer_confidence": 0.9997,
+        "action": {
+          "act_probability": 1.0
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    },
+    {
+      "department": {
+        "type": "choice",
+        "choice": "account",
+        "probabilities": {
+          "billing": 0.0004,
+          "technical": 0.0203,
+          "account": 0.9793
+        },
+        "confidence": 0.9063,
+        "answer_confidence": 0.9793,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.0045,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.0201,
+          "1": 0.9675,
+          "2": 0.0003,
+          "3": 0.0122
+        },
+        "confidence": 0.8801,
+        "answer_confidence": 0.9675,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.9797,
+        "confidence": 0.9797,
+        "answer_confidence": 0.9797,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 16,
+      "length": 156,
+      "markers": 4,
+      "id_sums": [
+        6712964,
+        6513865,
+        4672689,
+        4344771,
+        4131105,
+        3932006,
+        2090830,
+        1762912,
+        13007962,
+        12808863,
+        10967687,
+        10639769,
+        4194573,
+        3995474,
+        2154298,
+        1826380
+      ],
+      "tokens": [
+        99,
+        96,
+        90,
+        90,
+        53,
+        50,
+        44,
+        44,
+        156,
+        153,
+        147,
+        147,
+        82,
+        79,
+        73,
+        73
+      ],
+      "marker_sums": [
+        64,
+        85,
+        38,
+        42,
+        64,
+        85,
+        38,
+        42,
+        64,
+        85,
+        38,
+        42,
+        64,
+        85,
+        38,
+        42
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  ]
+}

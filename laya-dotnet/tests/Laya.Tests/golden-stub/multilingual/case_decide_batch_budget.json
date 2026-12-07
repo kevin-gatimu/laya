@@ -1,0 +1,1394 @@
+{
+  "name": "decide_batch_budget",
+  "kind": "decide_batch",
+  "options": {
+    "max_len": 200,
+    "head_max_len": 96,
+    "return_details": true
+  },
+  "details": true,
+  "states": [
+    "Customer support transcript. Turn 0: the agent restated the refund policy and the customer repeated the complaint. Turn 1: the agent restated the refund policy and the customer repeated the complaint. Turn 2: the agent restated the refund policy and the customer repeated the complaint. Turn 3: the agent restated the refund policy and the customer repeated the complaint. Turn 4: the agent restated the refund policy and the customer repeated the complaint. Turn 5: the agent restated the refund policy and the customer repeated the complaint. Turn 6: the agent restated the refund policy and the customer repeated the complaint. Turn 7: the agent restated the refund policy and the customer repeated the complaint. Turn 8: the agent restated the refund policy and the customer repeated the complaint. Turn 9: the agent restated the refund policy and the customer repeated the complaint. Turn 10: the agent restated the refund policy and the customer repeated the complaint. Turn 11: the agent restated the refund policy and the customer repeated the complaint. Turn 12: the agent restated the refund policy and the customer repeated the complaint. Turn 13: the agent restated the refund policy and the customer repeated the complaint. Turn 14: the agent restated the refund policy and the customer repeated the complaint. Turn 15: the agent restated the refund policy and the customer repeated the complaint. Turn 16: the agent restated the refund policy and the customer repeated the complaint. Turn 17: the agent restated the refund policy and the customer repeated the complaint. Turn 18: the agent restated the refund policy and the customer repeated the complaint. Turn 19: the agent restated the refund policy and the customer repeated the complaint. Turn 20: the agent restated the refund policy and the customer repeated the complaint. Turn 21: the agent restated the refund policy and the customer repeated the complaint. Turn 22: the agent restated the refund policy and the customer repeated the complaint. Turn 23: the agent restated the refund policy and the customer repeated the complaint. Turn 24: the agent restated the refund policy and the customer repeated the complaint. Turn 25: the agent restated the refund policy and the customer repeated the complaint. Turn 26: the agent restated the refund policy and the customer repeated the complaint. Turn 27: the agent restated the refund policy and the customer repeated the complaint. Turn 28: the agent restated the refund policy and the customer repeated the complaint. Turn 29: the agent restated the refund policy and the customer repeated the complaint. Turn 30: the agent restated the refund policy and the customer repeated the complaint. Turn 31: the agent restated the refund policy and the customer repeated the complaint. Turn 32: the agent restated the refund policy and the customer repeated the complaint. Turn 33: the agent restated the refund policy and the customer repeated the complaint. Turn 34: the agent restated the refund policy and the customer repeated the complaint. Turn 35: the agent restated the refund policy and the customer repeated the complaint. Turn 36: the agent restated the refund policy and the customer repeated the complaint. Turn 37: the agent restated the refund policy and the customer repeated the complaint. Turn 38: the agent restated the refund policy and the customer repeated the complaint. Turn 39: the agent restated the refund policy and the customer repeated the complaint. Turn 40: the agent restated the refund policy and the customer repeated the complaint. Turn 41: the agent restated the refund policy and the customer repeated the complaint. Turn 42: the agent restated the refund policy and the customer repeated the complaint. Turn 43: the agent restated the refund policy and the customer repeated the complaint. Turn 44: the agent restated the refund policy and the customer repeated the complaint. Turn 45: the agent restated the refund policy and the customer repeated the complaint. Turn 46: the agent restated the refund policy and the customer repeated the complaint. Turn 47: the agent restated the refund policy and the customer repeated the complaint. Turn 48: the agent restated the refund policy and the customer repeated the complaint. Turn 49: the agent restated the refund policy and the customer repeated the complaint. Turn 50: the agent restated the refund policy and the customer repeated the complaint. Turn 51: the agent restated the refund policy and the customer repeated the complaint. Turn 52: the agent restated the refund policy and the customer repeated the complaint. Turn 53: the agent restated the refund policy and the customer repeated the complaint. Turn 54: the agent restated the refund policy and the customer repeated the complaint. Turn 55: the agent restated the refund policy and the customer repeated the complaint. Turn 56: the agent restated the refund policy and the customer repeated the complaint. Turn 57: the agent restated the refund policy and the customer repeated the complaint. Turn 58: the agent restated the refund policy and the customer repeated the complaint. Turn 59: the agent restated the refund policy and the customer repeated the complaint. Turn 60: the agent restated the refund policy and the customer repeated the complaint. Turn 61: the agent restated the refund policy and the customer repeated the complaint. Turn 62: the agent restated the refund policy and the customer repeated the complaint. Turn 63: the agent restated the refund policy and the customer repeated the complaint. Turn 64: the agent restated the refund policy and the customer repeated the complaint. Turn 65: the agent restated the refund policy and the customer repeated the complaint. Turn 66: the agent restated the refund policy and the customer repeated the complaint. Turn 67: the agent restated the refund policy and the customer repeated the complaint. Turn 68: the agent restated the refund policy and the customer repeated the complaint. Turn 69: the agent restated the refund policy and the customer repeated the complaint. Turn 70: the agent restated the refund policy and the customer repeated the complaint. Turn 71: the agent restated the refund policy and the customer repeated the complaint. Turn 72: the agent restated the refund policy and the customer repeated the complaint. Turn 73: the agent restated the refund policy and the customer repeated the complaint. Turn 74: the agent restated the refund policy and the customer repeated the complaint. Turn 75: the agent restated the refund policy and the customer repeated the complaint. Turn 76: the agent restated the refund policy and the customer repeated the complaint. Turn 77: the agent restated the refund policy and the customer repeated the complaint. Turn 78: the agent restated the refund policy and the customer repeated the complaint. Turn 79: the agent restated the refund policy and the customer repeated the complaint. Turn 80: the agent restated the refund policy and the customer repeated the complaint. Turn 81: the agent restated the refund policy and the customer repeated the complaint. Turn 82: the agent restated the refund policy and the customer repeated the complaint. Turn 83: the agent restated the refund policy and the customer repeated the complaint. Turn 84: the agent restated the refund policy and the customer repeated the complaint. Turn 85: the agent restated the refund policy and the customer repeated the complaint. Turn 86: the agent restated the refund policy and the customer repeated the complaint. Turn 87: the agent restated the refund policy and the customer repeated the complaint. Turn 88: the agent restated the refund policy and the customer repeated the complaint. Turn 89: the agent restated the refund policy and the customer repeated the complaint. Turn 90: the agent restated the refund policy and the customer repeated the complaint. Turn 91: the agent restated the refund policy and the customer repeated the complaint. Turn 92: the agent restated the refund policy and the customer repeated the complaint. Turn 93: the agent restated the refund policy and the customer repeated the complaint. Turn 94: the agent restated the refund policy and the customer repeated the complaint. Turn 95: the agent restated the refund policy and the customer repeated the complaint. Turn 96: the agent restated the refund policy and the customer repeated the complaint. Turn 97: the agent restated the refund policy and the customer repeated the complaint. Turn 98: the agent restated the refund policy and the customer repeated the complaint. Turn 99: the agent restated the refund policy and the customer repeated the complaint. Turn 100: the agent restated the refund policy and the customer repeated the complaint. Turn 101: the agent restated the refund policy and the customer repeated the complaint. Turn 102: the agent restated the refund policy and the customer repeated the complaint. Turn 103: the agent restated the refund policy and the customer repeated the complaint. Turn 104: the agent restated the refund policy and the customer repeated the complaint. Turn 105: the agent restated the refund policy and the customer repeated the complaint. Turn 106: the agent restated the refund policy and the customer repeated the complaint. Turn 107: the agent restated the refund policy and the customer repeated the complaint. Turn 108: the agent restated the refund policy and the customer repeated the complaint. Turn 109: the agent restated the refund policy and the customer repeated the complaint. Turn 110: the agent restated the refund policy and the customer repeated the complaint. Turn 111: the agent restated the refund policy and the customer repeated the complaint. Turn 112: the agent restated the refund policy and the customer repeated the complaint. Turn 113: the agent restated the refund policy and the customer repeated the complaint. Turn 114: the agent restated the refund policy and the customer repeated the complaint. Turn 115: the agent restated the refund policy and the customer repeated the complaint. Turn 116: the agent restated the refund policy and the customer repeated the complaint. Turn 117: the agent restated the refund policy and the customer repeated the complaint. Turn 118: the agent restated the refund policy and the customer repeated the complaint. Turn 119: the agent restated the refund policy and the customer repeated the complaint. Turn 120: the agent restated the refund policy and the customer repeated the complaint. Turn 121: the agent restated the refund policy and the customer repeated the complaint. Turn 122: the agent restated the refund policy and the customer repeated the complaint. Turn 123: the agent restated the refund policy and the customer repeated the complaint. Turn 124: the agent restated the refund policy and the customer repeated the complaint. Turn 125: the agent restated the refund policy and the customer repeated the complaint. Turn 126: the agent restated the refund policy and the customer repeated the complaint. Turn 127: the agent restated the refund policy and the customer repeated the complaint. Turn 128: the agent restated the refund policy and the customer repeated the complaint. Turn 129: the agent restated the refund policy and the customer repeated the complaint. Turn 130: the agent restated the refund policy and the customer repeated the complaint. Turn 131: the agent restated the refund policy and the customer repeated the complaint. Turn 132: the agent restated the refund policy and the customer repeated the complaint. Turn 133: the agent restated the refund policy and the customer repeated the complaint. Turn 134: the agent restated the refund policy and the customer repeated the complaint. Turn 135: the agent restated the refund policy and the customer repeated the complaint. Turn 136: the agent restated the refund policy and the customer repeated the complaint. Turn 137: the agent restated the refund policy and the customer repeated the complaint. Turn 138: the agent restated the refund policy and the customer repeated the complaint. Turn 139: the agent restated the refund policy and the customer repeated the complaint.",
+    [
+      {
+        "role": "user",
+        "content": "Turn 0: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 1: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 2: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 3: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 4: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 5: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 6: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 7: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 8: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 9: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 10: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 11: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 12: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 13: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 14: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 15: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 16: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 17: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 18: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 19: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 20: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 21: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 22: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 23: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 24: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 25: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 26: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 27: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 28: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 29: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 30: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 31: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 32: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 33: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 34: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 35: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 36: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 37: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 38: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 39: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 40: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 41: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 42: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 43: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 44: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 45: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 46: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 47: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 48: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 49: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 50: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 51: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 52: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 53: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 54: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 55: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 56: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 57: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 58: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 59: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 60: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 61: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 62: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 63: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 64: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 65: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 66: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 67: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 68: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 69: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 70: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 71: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 72: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 73: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 74: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 75: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 76: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 77: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 78: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 79: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 80: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 81: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 82: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 83: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 84: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 85: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 86: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 87: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 88: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 89: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 90: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 91: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 92: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 93: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 94: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 95: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 96: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 97: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 98: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 99: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 100: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 101: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 102: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 103: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 104: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 105: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 106: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 107: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 108: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 109: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 110: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 111: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 112: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 113: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 114: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 115: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 116: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 117: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 118: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 119: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 120: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 121: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 122: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 123: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 124: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 125: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 126: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 127: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 128: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 129: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 130: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 131: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 132: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 133: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 134: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 135: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 136: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 137: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "Turn 138: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "assistant",
+        "content": "Turn 139: the agent restated the refund policy and the customer repeated the complaint."
+      },
+      {
+        "role": "user",
+        "content": "I want a refund or I will cancel today."
+      }
+    ],
+    {
+      "notes": "Turn 0: the agent restated the refund policy and the customer repeated the complaint. Turn 1: the agent restated the refund policy and the customer repeated the complaint. Turn 2: the agent restated the refund policy and the customer repeated the complaint. Turn 3: the agent restated the refund policy and the customer repeated the complaint. Turn 4: the agent restated the refund policy and the customer repeated the complaint. Turn 5: the agent restated the refund policy and the customer repeated the complaint. Turn 6: the agent restated the refund policy and the customer repeated the complaint. Turn 7: the agent restated the refund policy and the customer repeated the complaint. Turn 8: the agent restated the refund policy and the customer repeated the complaint. Turn 9: the agent restated the refund policy and the customer repeated the complaint. Turn 10: the agent restated the refund policy and the customer repeated the complaint. Turn 11: the agent restated the refund policy and the customer repeated the complaint. Turn 12: the agent restated the refund policy and the customer repeated the complaint. Turn 13: the agent restated the refund policy and the customer repeated the complaint. Turn 14: the agent restated the refund policy and the customer repeated the complaint. Turn 15: the agent restated the refund policy and the customer repeated the complaint. Turn 16: the agent restated the refund policy and the customer repeated the complaint. Turn 17: the agent restated the refund policy and the customer repeated the complaint. Turn 18: the agent restated the refund policy and the customer repeated the complaint. Turn 19: the agent restated the refund policy and the customer repeated the complaint. Turn 20: the agent restated the refund policy and the customer repeated the complaint. Turn 21: the agent restated the refund policy and the customer repeated the complaint. Turn 22: the agent restated the refund policy and the customer repeated the complaint. Turn 23: the agent restated the refund policy and the customer repeated the complaint. Turn 24: the agent restated the refund policy and the customer repeated the complaint. Turn 25: the agent restated the refund policy and the customer repeated the complaint. Turn 26: the agent restated the refund policy and the customer repeated the complaint. Turn 27: the agent restated the refund policy and the customer repeated the complaint. Turn 28: the agent restated the refund policy and the customer repeated the complaint. Turn 29: the agent restated the refund policy and the customer repeated the complaint. Turn 30: the agent restated the refund policy and the customer repeated the complaint. Turn 31: the agent restated the refund policy and the customer repeated the complaint. Turn 32: the agent restated the refund policy and the customer repeated the complaint. Turn 33: the agent restated the refund policy and the customer repeated the complaint. Turn 34: the agent restated the refund policy and the customer repeated the complaint. Turn 35: the agent restated the refund policy and the customer repeated the complaint. Turn 36: the agent restated the refund policy and the customer repeated the complaint. Turn 37: the agent restated the refund policy and the customer repeated the complaint. Turn 38: the agent restated the refund policy and the customer repeated the complaint. Turn 39: the agent restated the refund policy and the customer repeated the complaint. Turn 40: the agent restated the refund policy and the customer repeated the complaint. Turn 41: the agent restated the refund policy and the customer repeated the complaint. Turn 42: the agent restated the refund policy and the customer repeated the complaint. Turn 43: the agent restated the refund policy and the customer repeated the complaint. Turn 44: the agent restated the refund policy and the customer repeated the complaint. Turn 45: the agent restated the refund policy and the customer repeated the complaint. Turn 46: the agent restated the refund policy and the customer repeated the complaint. Turn 47: the agent restated the refund policy and the customer repeated the complaint. Turn 48: the agent restated the refund policy and the customer repeated the complaint. Turn 49: the agent restated the refund policy and the customer repeated the complaint. Turn 50: the agent restated the refund policy and the customer repeated the complaint. Turn 51: the agent restated the refund policy and the customer repeated the complaint. Turn 52: the agent restated the refund policy and the customer repeated the complaint. Turn 53: the agent restated the refund policy and the customer repeated the complaint. Turn 54: the agent restated the refund policy and the customer repeated the complaint. Turn 55: the agent restated the refund policy and the customer repeated the complaint. Turn 56: the agent restated the refund policy and the customer repeated the complaint. Turn 57: the agent restated the refund policy and the customer repeated the complaint. Turn 58: the agent restated the refund policy and the customer repeated the complaint. Turn 59: the agent restated the refund policy and the customer repeated the complaint. Turn 60: the agent restated the refund policy and the customer repeated the complaint. Turn 61: the agent restated the refund policy and the customer repeated the complaint. Turn 62: the agent restated the refund policy and the customer repeated the complaint. Turn 63: the agent restated the refund policy and the customer repeated the complaint. Turn 64: the agent restated the refund policy and the customer repeated the complaint. Turn 65: the agent restated the refund policy and the customer repeated the complaint. Turn 66: the agent restated the refund policy and the customer repeated the complaint. Turn 67: the agent restated the refund policy and the customer repeated the complaint. Turn 68: the agent restated the refund policy and the customer repeated the complaint. Turn 69: the agent restated the refund policy and the customer repeated the complaint. Turn 70: the agent restated the refund policy and the customer repeated the complaint. Turn 71: the agent restated the refund policy and the customer repeated the complaint. Turn 72: the agent restated the refund policy and the customer repeated the complaint. Turn 73: the agent restated the refund policy and the customer repeated the complaint. Turn 74: the agent restated the refund policy and the customer repeated the complaint. Turn 75: the agent restated the refund policy and the customer repeated the complaint. Turn 76: the agent restated the refund policy and the customer repeated the complaint. Turn 77: the agent restated the refund policy and the customer repeated the complaint. Turn 78: the agent restated the refund policy and the customer repeated the complaint. Turn 79: the agent restated the refund policy and the customer repeated the complaint. Turn 80: the agent restated the refund policy and the customer repeated the complaint. Turn 81: the agent restated the refund policy and the customer repeated the complaint. Turn 82: the agent restated the refund policy and the customer repeated the complaint. Turn 83: the agent restated the refund policy and the customer repeated the complaint. Turn 84: the agent restated the refund policy and the customer repeated the complaint. Turn 85: the agent restated the refund policy and the customer repeated the complaint. Turn 86: the agent restated the refund policy and the customer repeated the complaint. Turn 87: the agent restated the refund policy and the customer repeated the complaint. Turn 88: the agent restated the refund policy and the customer repeated the complaint. Turn 89: the agent restated the refund policy and the customer repeated the complaint. Turn 90: the agent restated the refund policy and the customer repeated the complaint. Turn 91: the agent restated the refund policy and the customer repeated the complaint. Turn 92: the agent restated the refund policy and the customer repeated the complaint. Turn 93: the agent restated the refund policy and the customer repeated the complaint. Turn 94: the agent restated the refund policy and the customer repeated the complaint. Turn 95: the agent restated the refund policy and the customer repeated the complaint. Turn 96: the agent restated the refund policy and the customer repeated the complaint. Turn 97: the agent restated the refund policy and the customer repeated the complaint. Turn 98: the agent restated the refund policy and the customer repeated the complaint. Turn 99: the agent restated the refund policy and the customer repeated the complaint. Turn 100: the agent restated the refund policy and the customer repeated the complaint. Turn 101: the agent restated the refund policy and the customer repeated the complaint. Turn 102: the agent restated the refund policy and the customer repeated the complaint. Turn 103: the agent restated the refund policy and the customer repeated the complaint. Turn 104: the agent restated the refund policy and the customer repeated the complaint. Turn 105: the agent restated the refund policy and the customer repeated the complaint. Turn 106: the agent restated the refund policy and the customer repeated the complaint. Turn 107: the agent restated the refund policy and the customer repeated the complaint. Turn 108: the agent restated the refund policy and the customer repeated the complaint. Turn 109: the agent restated the refund policy and the customer repeated the complaint. Turn 110: the agent restated the refund policy and the customer repeated the complaint. Turn 111: the agent restated the refund policy and the customer repeated the complaint. Turn 112: the agent restated the refund policy and the customer repeated the complaint. Turn 113: the agent restated the refund policy and the customer repeated the complaint. Turn 114: the agent restated the refund policy and the customer repeated the complaint. Turn 115: the agent restated the refund policy and the customer repeated the complaint. Turn 116: the agent restated the refund policy and the customer repeated the complaint. Turn 117: the agent restated the refund policy and the customer repeated the complaint. Turn 118: the agent restated the refund policy and the customer repeated the complaint. Turn 119: the agent restated the refund policy and the customer repeated the complaint. Turn 120: the agent restated the refund policy and the customer repeated the complaint. Turn 121: the agent restated the refund policy and the customer repeated the complaint. Turn 122: the agent restated the refund policy and the customer repeated the complaint. Turn 123: the agent restated the refund policy and the customer repeated the complaint. Turn 124: the agent restated the refund policy and the customer repeated the complaint. Turn 125: the agent restated the refund policy and the customer repeated the complaint. Turn 126: the agent restated the refund policy and the customer repeated the complaint. Turn 127: the agent restated the refund policy and the customer repeated the complaint. Turn 128: the agent restated the refund policy and the customer repeated the complaint. Turn 129: the agent restated the refund policy and the customer repeated the complaint. Turn 130: the agent restated the refund policy and the customer repeated the complaint. Turn 131: the agent restated the refund policy and the customer repeated the complaint. Turn 132: the agent restated the refund policy and the customer repeated the complaint. Turn 133: the agent restated the refund policy and the customer repeated the complaint. Turn 134: the agent restated the refund policy and the customer repeated the complaint. Turn 135: the agent restated the refund policy and the customer repeated the complaint. Turn 136: the agent restated the refund policy and the customer repeated the complaint. Turn 137: the agent restated the refund policy and the customer repeated the complaint. Turn 138: the agent restated the refund policy and the customer repeated the complaint. Turn 139: the agent restated the refund policy and the customer repeated the complaint.",
+      "message": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account."
+    },
+    "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account."
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "department": {
+        "enum": [
+          "billing",
+          "technical",
+          "account"
+        ],
+        "description": "Which department should handle this?"
+      },
+      "urgency": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "description": "How urgent is this request?"
+      },
+      "churn_risk": {
+        "type": "boolean",
+        "description": "The customer threatens to cancel the account."
+      },
+      "tier": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "description": "Which support tier should take it?"
+      },
+      "channel": {
+        "$ref": "#/$defs/Channel",
+        "description": "Which channel did this arrive on?"
+      },
+      "owner": {
+        "anyOf": [
+          {
+            "enum": [
+              "success",
+              "finance",
+              "support"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Who should own the follow-up?"
+      }
+    },
+    "$defs": {
+      "Channel": {
+        "enum": [
+          "email",
+          "chat",
+          "phone"
+        ],
+        "description": "An enumeration."
+      }
+    }
+  },
+  "result": [
+    {
+      "values": {
+        "department": "billing",
+        "urgency": 2,
+        "churn_risk": true,
+        "tier": 2,
+        "channel": "email",
+        "owner": "support"
+      },
+      "confidence": {
+        "department": 0.9369,
+        "urgency": 0.8801,
+        "churn_risk": 0.9797,
+        "tier": 0.9074,
+        "channel": 0.9369,
+        "owner": 0.9063
+      },
+      "probabilities": {
+        "department": {
+          "billing": 0.9873,
+          "technical": 0.0003,
+          "account": 0.0124
+        },
+        "urgency": {
+          "0": 0.0201,
+          "1": 0.9675,
+          "2": 0.0003,
+          "3": 0.0122
+        },
+        "churn_risk": {
+          "false": 0.0203,
+          "true": 0.9797
+        },
+        "tier": {
+          "1": 0.0203,
+          "2": 0.9794,
+          "3": 0.0003
+        },
+        "channel": {
+          "email": 0.9873,
+          "chat": 0.0003,
+          "phone": 0.0124
+        },
+        "owner": {
+          "success": 0.0004,
+          "finance": 0.0203,
+          "support": 0.9793
+        }
+      },
+      "answer_confidence": {
+        "department": 0.9873,
+        "urgency": 0.9675,
+        "churn_risk": 0.9797,
+        "tier": 0.9794,
+        "channel": 0.9873,
+        "owner": 0.9793
+      },
+      "answers": {
+        "department": {
+          "type": "choice",
+          "choice": "billing",
+          "probabilities": {
+            "billing": 0.9873,
+            "technical": 0.0003,
+            "account": 0.0124
+          },
+          "confidence": 0.9369,
+          "answer_confidence": 0.9873,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "urgency": {
+          "type": "score",
+          "score": 1.0045,
+          "legend": {
+            "0": "1",
+            "1": "2",
+            "2": "3",
+            "3": "4"
+          },
+          "probabilities": {
+            "0": 0.0201,
+            "1": 0.9675,
+            "2": 0.0003,
+            "3": 0.0122
+          },
+          "confidence": 0.8801,
+          "answer_confidence": 0.9675,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "churn_risk": {
+          "type": "noul",
+          "noul": 0.9797,
+          "confidence": 0.9797,
+          "answer_confidence": 0.9797,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "tier": {
+          "type": "choice",
+          "choice": "2",
+          "probabilities": {
+            "1": 0.0203,
+            "2": 0.9794,
+            "3": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "channel": {
+          "type": "choice",
+          "choice": "email",
+          "probabilities": {
+            "email": 0.9873,
+            "chat": 0.0003,
+            "phone": 0.0124
+          },
+          "confidence": 0.9369,
+          "answer_confidence": 0.9873,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "owner": {
+          "type": "choice",
+          "choice": "support",
+          "probabilities": {
+            "success": 0.0004,
+            "finance": 0.0203,
+            "support": 0.9793
+          },
+          "confidence": 0.9063,
+          "answer_confidence": 0.9793,
+          "action": {
+            "act_probability": 0.1067
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 0,
+        "state_tokens": 2694,
+        "state_tokens_dropped": 2535,
+        "truncated": true,
+        "truncated_questions": [
+          "department",
+          "urgency",
+          "churn_risk",
+          "tier",
+          "channel",
+          "owner"
+        ]
+      }
+    },
+    {
+      "values": {
+        "department": "technical",
+        "urgency": 2,
+        "churn_risk": true,
+        "tier": 2,
+        "channel": "email",
+        "owner": "finance"
+      },
+      "confidence": {
+        "department": 0.9074,
+        "urgency": 0.8801,
+        "churn_risk": 0.9797,
+        "tier": 0.9074,
+        "channel": 0.9369,
+        "owner": 0.9074
+      },
+      "probabilities": {
+        "department": {
+          "billing": 0.0203,
+          "technical": 0.9794,
+          "account": 0.0003
+        },
+        "urgency": {
+          "0": 0.0201,
+          "1": 0.9675,
+          "2": 0.0003,
+          "3": 0.0122
+        },
+        "churn_risk": {
+          "false": 0.0203,
+          "true": 0.9797
+        },
+        "tier": {
+          "1": 0.0203,
+          "2": 0.9794,
+          "3": 0.0003
+        },
+        "channel": {
+          "email": 0.9873,
+          "chat": 0.0003,
+          "phone": 0.0124
+        },
+        "owner": {
+          "success": 0.0203,
+          "finance": 0.9794,
+          "support": 0.0003
+        }
+      },
+      "answer_confidence": {
+        "department": 0.9794,
+        "urgency": 0.9675,
+        "churn_risk": 0.9797,
+        "tier": 0.9794,
+        "channel": 0.9873,
+        "owner": 0.9794
+      },
+      "answers": {
+        "department": {
+          "type": "choice",
+          "choice": "technical",
+          "probabilities": {
+            "billing": 0.0203,
+            "technical": 0.9794,
+            "account": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "urgency": {
+          "type": "score",
+          "score": 1.0045,
+          "legend": {
+            "0": "1",
+            "1": "2",
+            "2": "3",
+            "3": "4"
+          },
+          "probabilities": {
+            "0": 0.0201,
+            "1": 0.9675,
+            "2": 0.0003,
+            "3": 0.0122
+          },
+          "confidence": 0.8801,
+          "answer_confidence": 0.9675,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "churn_risk": {
+          "type": "noul",
+          "noul": 0.9797,
+          "confidence": 0.9797,
+          "answer_confidence": 0.9797,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "tier": {
+          "type": "choice",
+          "choice": "2",
+          "probabilities": {
+            "1": 0.0203,
+            "2": 0.9794,
+            "3": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "channel": {
+          "type": "choice",
+          "choice": "email",
+          "probabilities": {
+            "email": 0.9873,
+            "chat": 0.0003,
+            "phone": 0.0124
+          },
+          "confidence": 0.9369,
+          "answer_confidence": 0.9873,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "owner": {
+          "type": "choice",
+          "choice": "finance",
+          "probabilities": {
+            "success": 0.0203,
+            "finance": 0.9794,
+            "support": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 0,
+        "state_tokens": 4252,
+        "state_tokens_dropped": 4093,
+        "truncated": true,
+        "truncated_questions": [
+          "department",
+          "urgency",
+          "churn_risk",
+          "tier",
+          "channel",
+          "owner"
+        ]
+      }
+    },
+    {
+      "values": {
+        "department": "account",
+        "urgency": 3,
+        "churn_risk": false,
+        "tier": 1,
+        "channel": "chat",
+        "owner": "finance"
+      },
+      "confidence": {
+        "department": 0.9063,
+        "urgency": 0.924,
+        "churn_risk": 0.9997,
+        "tier": 0.9369,
+        "channel": 0.9074,
+        "owner": 0.9074
+      },
+      "probabilities": {
+        "department": {
+          "billing": 0.0004,
+          "technical": 0.0203,
+          "account": 0.9793
+        },
+        "urgency": {
+          "0": 0.0004,
+          "1": 0.0203,
+          "2": 0.979,
+          "3": 0.0003
+        },
+        "churn_risk": {
+          "false": 0.9997,
+          "true": 0.0003
+        },
+        "tier": {
+          "1": 0.9873,
+          "2": 0.0003,
+          "3": 0.0124
+        },
+        "channel": {
+          "email": 0.0203,
+          "chat": 0.9794,
+          "phone": 0.0003
+        },
+        "owner": {
+          "success": 0.0203,
+          "finance": 0.9794,
+          "support": 0.0003
+        }
+      },
+      "answer_confidence": {
+        "department": 0.9793,
+        "urgency": 0.979,
+        "churn_risk": 0.9997,
+        "tier": 0.9873,
+        "channel": 0.9794,
+        "owner": 0.9794
+      },
+      "answers": {
+        "department": {
+          "type": "choice",
+          "choice": "account",
+          "probabilities": {
+            "billing": 0.0004,
+            "technical": 0.0203,
+            "account": 0.9793
+          },
+          "confidence": 0.9063,
+          "answer_confidence": 0.9793,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "urgency": {
+          "type": "score",
+          "score": 1.9791,
+          "legend": {
+            "0": "1",
+            "1": "2",
+            "2": "3",
+            "3": "4"
+          },
+          "probabilities": {
+            "0": 0.0004,
+            "1": 0.0203,
+            "2": 0.979,
+            "3": 0.0003
+          },
+          "confidence": 0.924,
+          "answer_confidence": 0.979,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "churn_risk": {
+          "type": "noul",
+          "noul": 0.0003,
+          "confidence": 0.9997,
+          "answer_confidence": 0.9997,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "tier": {
+          "type": "choice",
+          "choice": "1",
+          "probabilities": {
+            "1": 0.9873,
+            "2": 0.0003,
+            "3": 0.0124
+          },
+          "confidence": 0.9369,
+          "answer_confidence": 0.9873,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "channel": {
+          "type": "choice",
+          "choice": "chat",
+          "probabilities": {
+            "email": 0.0203,
+            "chat": 0.9794,
+            "phone": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "owner": {
+          "type": "choice",
+          "choice": "finance",
+          "probabilities": {
+            "success": 0.0203,
+            "finance": 0.9794,
+            "support": 0.0003
+          },
+          "confidence": 0.9074,
+          "answer_confidence": 0.9794,
+          "action": {
+            "act_probability": 0.1067
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 0,
+        "state_tokens": 2758,
+        "state_tokens_dropped": 2599,
+        "truncated": true,
+        "truncated_questions": [
+          "department",
+          "urgency",
+          "churn_risk",
+          "tier",
+          "channel",
+          "owner"
+        ]
+      }
+    },
+    {
+      "values": {
+        "department": "billing",
+        "urgency": 1,
+        "churn_risk": true,
+        "tier": 3,
+        "channel": "phone",
+        "owner": "support"
+      },
+      "confidence": {
+        "department": 0.9369,
+        "urgency": 0.4917,
+        "churn_risk": 0.9797,
+        "tier": 0.9063,
+        "channel": 0.9063,
+        "owner": 0.9063
+      },
+      "probabilities": {
+        "department": {
+          "billing": 0.9873,
+          "technical": 0.0003,
+          "account": 0.0124
+        },
+        "urgency": {
+          "0": 0.6175,
+          "1": 0.0002,
+          "2": 0.0078,
+          "3": 0.3745
+        },
+        "churn_risk": {
+          "false": 0.0203,
+          "true": 0.9797
+        },
+        "tier": {
+          "1": 0.0004,
+          "2": 0.0203,
+          "3": 0.9793
+        },
+        "channel": {
+          "email": 0.0004,
+          "chat": 0.0203,
+          "phone": 0.9793
+        },
+        "owner": {
+          "success": 0.0004,
+          "finance": 0.0203,
+          "support": 0.9793
+        }
+      },
+      "answer_confidence": {
+        "department": 0.9873,
+        "urgency": 0.6175,
+        "churn_risk": 0.9797,
+        "tier": 0.9793,
+        "channel": 0.9793,
+        "owner": 0.9793
+      },
+      "answers": {
+        "department": {
+          "type": "choice",
+          "choice": "billing",
+          "probabilities": {
+            "billing": 0.9873,
+            "technical": 0.0003,
+            "account": 0.0124
+          },
+          "confidence": 0.9369,
+          "answer_confidence": 0.9873,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "urgency": {
+          "type": "score",
+          "score": 1.1393,
+          "legend": {
+            "0": "1",
+            "1": "2",
+            "2": "3",
+            "3": "4"
+          },
+          "probabilities": {
+            "0": 0.6175,
+            "1": 0.0002,
+            "2": 0.0078,
+            "3": 0.3745
+          },
+          "confidence": 0.4917,
+          "answer_confidence": 0.6175,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "churn_risk": {
+          "type": "noul",
+          "noul": 0.9797,
+          "confidence": 0.9797,
+          "answer_confidence": 0.9797,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "tier": {
+          "type": "choice",
+          "choice": "3",
+          "probabilities": {
+            "1": 0.0004,
+            "2": 0.0203,
+            "3": 0.9793
+          },
+          "confidence": 0.9063,
+          "answer_confidence": 0.9793,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "channel": {
+          "type": "choice",
+          "choice": "phone",
+          "probabilities": {
+            "email": 0.0004,
+            "chat": 0.0203,
+            "phone": 0.9793
+          },
+          "confidence": 0.9063,
+          "answer_confidence": 0.9793,
+          "action": {
+            "act_probability": 0.1067
+          }
+        },
+        "owner": {
+          "type": "choice",
+          "choice": "support",
+          "probabilities": {
+            "success": 0.0004,
+            "finance": 0.0203,
+            "support": 0.9793
+          },
+          "confidence": 0.9063,
+          "answer_confidence": 0.9793,
+          "action": {
+            "act_probability": 0.1067
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 494,
+        "output_tokens": 0,
+        "state_tokens": 56,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      }
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 24,
+      "length": 200,
+      "markers": 4,
+      "id_sums": [
+        10955836,
+        14560919,
+        11168800,
+        12289461,
+        10902304,
+        11109706,
+        7829030,
+        11116625,
+        8642322,
+        9148982,
+        7775498,
+        7988977,
+        10702036,
+        14307119,
+        10915000,
+        12035661,
+        10648504,
+        10855906,
+        3681338,
+        8341199,
+        4672689,
+        5036079,
+        3641121,
+        3855173
+      ],
+      "tokens": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        75,
+        97,
+        90,
+        79,
+        76,
+        77
+      ],
+      "marker_sums": [
+        39,
+        86,
+        38,
+        45,
+        42,
+        45,
+        39,
+        86,
+        38,
+        45,
+        42,
+        45,
+        39,
+        86,
+        38,
+        45,
+        42,
+        45,
+        39,
+        86,
+        38,
+        45,
+        42,
+        45
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

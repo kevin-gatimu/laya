@@ -21,7 +21,7 @@ namespace Laya.Tests;
 /// (<c>tools/check_test_skips.py</c>) fails the run.
 /// </para>
 /// </remarks>
-public sealed class ParityStubTests(ParityStubEngines engines) : IClassFixture<ParityStubEngines>
+public sealed partial class ParityStubTests(ParityStubEngines engines) : IClassFixture<ParityStubEngines>
 {
     public static IEnumerable<object[]> Checkpoints() =>
         TestArtifacts.ParityCheckpoints.Select(checkpoint => new object[] { checkpoint });
@@ -53,7 +53,7 @@ public sealed class ParityStubTests(ParityStubEngines engines) : IClassFixture<P
         if (!GoldenData.StubFor(checkpoint).Available)
             Assert.Skip($"no golden data for '{checkpoint}'; run laya-dotnet/tools/dump_golden.py --stub");
         var index = GoldenData.StubFor(checkpoint).Index;
-        foreach (var kind in new[] { null, "batch", "long" })
+        foreach (var kind in new[] { null, "batch", "long", "decide", "decide_batch" })
         {
             Assert.Contains(index, info => info.Kind == kind && !info.ExpectsError);
             Assert.Contains(index, info => info.Kind == kind && info.ExpectsError);

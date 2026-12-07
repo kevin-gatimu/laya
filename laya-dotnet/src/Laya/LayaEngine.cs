@@ -28,7 +28,7 @@ namespace Laya;
 /// layout is loaded.
 /// </para>
 /// </remarks>
-public sealed class LayaEngine : IDisposable, ILayaLongLangPredictor, ILayaBatchPredictor, ILayaCallPredictor, ILayaLangTemperatures
+public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, ILayaBatchPredictor, ILayaCallPredictor, ILayaLangTemperatures
 {
     private const string ModelName = "laya-rl-agent";
 

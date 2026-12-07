@@ -11,6 +11,15 @@ goldens: 0.4.12).
 
 ### Added
 
+- Structured decisions, ported from Python 0.5.12 `laya.structured` (`decide`, `decide_batch`, `questions_from_json_schema`,
+  `answers_to_json`) for JSON schemas: `LayaEngine` and `LayaRouter` `Decide`, `DecideBatch`, `DecideDetailed` and
+  `DecideBatchDetailed` (a schema, or explicit questions, and exactly one of them), `LayaStructured.QuestionsFromJsonSchema` /
+  `AnswersToJson` (with `MaxProperties`, `MaxOptions`, `MaxScoreLevels`), `DecisionResult` (values, confidence, probabilities,
+  answers, usage, routing and `AnswerConfidence`, which is `null` for a non-finite one and never falls back to `Confidence`) and
+  `LayaSchemaException` (Python's `SchemaError`, an `ArgumentException`). The subset, the choice labels (the value's JSON
+  spelling: `true`, `false`, `null`, else `str(v)` of the parsed value), the error texts, the `min_confidence` gate (forwarded by `Decide`, applied after by `DecideBatch`) and the
+  router's one-request-per-state batch follow Python. `questions_from_pydantic` and `answer_to_pydantic` are Python-only.
+  Additive: no existing signature changes (`LayaEngine` and `LayaRouter` become `partial`).
 - `LayaEngine.PredictBatch` (`ILayaBatchPredictor`), `LayaBatchOptions` (`BatchSize`, `SortByLength`),
   `LayaRouter.PredictBatch` and `LayaRouter.RouteBatch` over `LayaBatchRequest`, ported from Python
   `ONNXAgent.predict_batch` and `Router.predict_batch` / `route_batch`: shared forward passes, `batch_size`

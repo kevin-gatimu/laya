@@ -104,7 +104,7 @@ public sealed class LayaRouterOptions
 /// <see cref="Attach"/> to hand the router an instance you own and will dispose yourself.
 /// </para>
 /// </remarks>
-public sealed class LayaRouter : ILayaLongPredictor, IDisposable
+public sealed partial class LayaRouter : ILayaLongPredictor, IDisposable
 {
     // Checkpoint keys people are likely to type, mapped to their canonical name. Matches
     // Python's _ALIASES exactly.

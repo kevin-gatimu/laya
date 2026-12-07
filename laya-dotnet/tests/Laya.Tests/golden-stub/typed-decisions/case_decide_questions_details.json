@@ -1,0 +1,226 @@
+{
+  "name": "decide_questions_details",
+  "kind": "decide",
+  "options": {
+    "return_details": true
+  },
+  "details": true,
+  "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account.",
+  "questions": {
+    "department": {
+      "type": "choice",
+      "instructions": "Which department should handle this?",
+      "criteria": {
+        "billing": "invoices, payments, double charges, refunds",
+        "technical": "bugs, outages, integration errors",
+        "account": "logins, seats, plan changes"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this request?",
+      "criteria": [
+        "not urgent",
+        "this week",
+        "today",
+        "drop everything"
+      ]
+    },
+    "churn_risk": {
+      "type": "noul",
+      "instructions": "The customer threatens to cancel the account."
+    },
+    "needs_human": {
+      "type": "noul",
+      "instructions": "This requires a human agent rather than an automated reply.",
+      "criteria": {
+        "false": "a template reply resolves it",
+        "true": "a person must intervene"
+      }
+    }
+  },
+  "result": {
+    "values": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": {
+          "billing": 0.9153,
+          "technical": 0.0084,
+          "account": 0.0762
+        },
+        "confidence": 0.711,
+        "answer_confidence": 0.9153,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.2183,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.5874,
+          "1": 0.0008,
+          "2": 0.0178,
+          "3": 0.3939
+        },
+        "confidence": 0.454,
+        "answer_confidence": 0.5874,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.0154,
+        "confidence": 0.9846,
+        "answer_confidence": 0.9846,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.8759,
+        "confidence": 0.8759,
+        "answer_confidence": 0.8759,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    },
+    "confidence": {
+      "department": 0.711,
+      "urgency": 0.454,
+      "churn_risk": 0.9846,
+      "needs_human": 0.8759
+    },
+    "probabilities": {
+      "department": {
+        "billing": 0.9153,
+        "technical": 0.0084,
+        "account": 0.0762
+      },
+      "urgency": {
+        "0": 0.5874,
+        "1": 0.0008,
+        "2": 0.0178,
+        "3": 0.3939
+      },
+      "churn_risk": {
+        "false": 0.9846,
+        "true": 0.0154
+      },
+      "needs_human": {
+        "false": 0.1241,
+        "true": 0.8759
+      }
+    },
+    "answer_confidence": {
+      "department": 0.9153,
+      "urgency": 0.5874,
+      "churn_risk": 0.9846,
+      "needs_human": 0.8759
+    },
+    "answers": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "probabilities": {
+          "billing": 0.9153,
+          "technical": 0.0084,
+          "account": 0.0762
+        },
+        "confidence": 0.711,
+        "answer_confidence": 0.9153,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.2183,
+        "legend": {
+          "0": "not urgent",
+          "1": "this week",
+          "2": "today",
+          "3": "drop everything"
+        },
+        "probabilities": {
+          "0": 0.5874,
+          "1": 0.0008,
+          "2": 0.0178,
+          "3": 0.3939
+        },
+        "confidence": 0.454,
+        "answer_confidence": 0.5874,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "churn_risk": {
+        "type": "noul",
+        "noul": 0.0154,
+        "confidence": 0.9846,
+        "answer_confidence": 0.9846,
+        "action": {
+          "act_probability": 0.1067
+        }
+      },
+      "needs_human": {
+        "type": "noul",
+        "noul": 0.8759,
+        "confidence": 0.8759,
+        "answer_confidence": 0.8759,
+        "action": {
+          "act_probability": 0.1067
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 379,
+      "output_tokens": 0,
+      "state_tokens": 57,
+      "state_tokens_dropped": 0,
+      "truncated": false,
+      "truncated_questions": []
+    }
+  },
+  "stub_calls": [
+    {
+      "rows": 4,
+      "length": 103,
+      "markers": 4,
+      "id_sums": [
+        823598,
+        718839,
+        626399,
+        655771
+      ],
+      "tokens": [
+        103,
+        93,
+        91,
+        92
+      ],
+      "marker_sums": [
+        69,
+        79,
+        38,
+        43
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  ]
+}

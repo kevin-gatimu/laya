@@ -163,7 +163,8 @@ class StubModeTests(unittest.TestCase):
             dump.BATCH_CASES, dump.BATCH_ERROR_CASES, dump.MIN_CONFIDENCE_CASES, dump.MIN_CONFIDENCE_ERROR_CASES,
             dump.LANG_CASES, dump.BUDGET_CASES, dump.BUDGET_ERROR_CASES, dump.LANG_BATCH_CASES,
             dump.LANG_BATCH_ERROR_CASES, dump.LANG_LONG_CASES, dump.CALIBRATION_CASES, dump.CALIBRATION_BATCH_CASES,
-            dump.CALIBRATION_LONG_CASES) for case in cases}
+            dump.CALIBRATION_LONG_CASES, dump.DECIDE_CASES, dump.DECIDE_ERROR_CASES, dump.DECIDE_BATCH_CASES,
+            dump.DECIDE_BATCH_ERROR_CASES) for case in cases}
         self.assertEqual(every, set(recorded))
         self.assertLessEqual(dump.parity_subset(), every)
         self.assertTrue(dump.parity_subset())

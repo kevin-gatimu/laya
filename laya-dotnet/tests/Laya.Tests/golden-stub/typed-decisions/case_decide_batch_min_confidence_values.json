@@ -1,0 +1,397 @@
+{
+  "name": "decide_batch_min_confidence_values",
+  "kind": "decide_batch",
+  "options": {
+    "batch_size": 3,
+    "min_confidence": 0.7
+  },
+  "details": false,
+  "states": [
+    "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account.",
+    {
+      "subject": "Double charged on invoice 88213",
+      "body": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account."
+    },
+    [
+      {
+        "role": "user",
+        "content": "Hi, I need help with my invoice."
+      },
+      {
+        "role": "assistant",
+        "content": "Of course, what is wrong?"
+      },
+      {
+        "role": "user",
+        "content": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account."
+      }
+    ],
+    "",
+    "Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. This is the third time I have written in. If it is not fixed today I am cancelling the account.",
+    "Thanks, that is all sorted now.",
+    {
+      "notes": "Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. Routine account check completed. ",
+      "message": "Please cancel my account today."
+    },
+    "Mein Konto wurde zweimal belastet. Bitte erstatten Sie den Betrag."
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "department": {
+        "enum": [
+          "billing",
+          "technical",
+          "account"
+        ],
+        "description": "Which department should handle this?"
+      },
+      "urgency": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "description": "How urgent is this request?"
+      },
+      "churn_risk": {
+        "type": "boolean",
+        "description": "The customer threatens to cancel the account."
+      },
+      "tier": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "description": "Which support tier should take it?"
+      },
+      "channel": {
+        "$ref": "#/$defs/Channel",
+        "description": "Which channel did this arrive on?"
+      },
+      "owner": {
+        "anyOf": [
+          {
+            "enum": [
+              "success",
+              "finance",
+              "support"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Who should own the follow-up?"
+      }
+    },
+    "$defs": {
+      "Channel": {
+        "enum": [
+          "email",
+          "chat",
+          "phone"
+        ],
+        "description": "An enumeration."
+      }
+    }
+  },
+  "result": [
+    {
+      "department": "account",
+      "urgency": 2,
+      "churn_risk": false,
+      "tier": 1,
+      "channel": "chat",
+      "owner": "success"
+    },
+    {
+      "department": "account",
+      "urgency": 2,
+      "churn_risk": false,
+      "tier": 1,
+      "channel": "chat",
+      "owner": "success"
+    },
+    {
+      "department": "billing",
+      "urgency": 4,
+      "churn_risk": true,
+      "tier": 3,
+      "channel": "phone",
+      "owner": "support"
+    },
+    {
+      "department": "billing",
+      "urgency": 3,
+      "churn_risk": true,
+      "tier": 2,
+      "channel": "phone",
+      "owner": "support"
+    },
+    {
+      "department": "billing",
+      "urgency": 3,
+      "churn_risk": true,
+      "tier": 2,
+      "channel": "phone",
+      "owner": "finance"
+    },
+    {
+      "department": "technical",
+      "urgency": 2,
+      "churn_risk": false,
+      "tier": 1,
+      "channel": "email",
+      "owner": "success"
+    },
+    {
+      "department": "account",
+      "urgency": 3,
+      "churn_risk": true,
+      "tier": 2,
+      "channel": "phone",
+      "owner": "finance"
+    },
+    {
+      "department": "account",
+      "urgency": 3,
+      "churn_risk": true,
+      "tier": 2,
+      "channel": "phone",
+      "owner": "finance"
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 18,
+      "length": 144,
+      "markers": 4,
+      "id_sums": [
+        668363,
+        684391,
+        626399,
+        645431,
+        650931,
+        633869,
+        782916,
+        798944,
+        740952,
+        759984,
+        765484,
+        748422,
+        894705,
+        910733,
+        852741,
+        871773,
+        877273,
+        860211
+      ],
+      "tokens": [
+        76,
+        90,
+        91,
+        77,
+        77,
+        78,
+        95,
+        109,
+        110,
+        96,
+        96,
+        97,
+        129,
+        143,
+        144,
+        130,
+        130,
+        131
+      ],
+      "marker_sums": [
+        39,
+        74,
+        38,
+        42,
+        42,
+        45,
+        39,
+        74,
+        38,
+        42,
+        42,
+        45,
+        39,
+        74,
+        38,
+        42,
+        42,
+        45
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "rows": 18,
+      "length": 163,
+      "markers": 4,
+      "id_sums": [
+        441637,
+        457665,
+        399673,
+        418705,
+        424205,
+        407143,
+        1197753,
+        1213781,
+        1155789,
+        1174821,
+        1180321,
+        1163259,
+        471943,
+        487971,
+        429979,
+        449011,
+        454511,
+        437449
+      ],
+      "tokens": [
+        19,
+        33,
+        34,
+        20,
+        20,
+        21,
+        148,
+        162,
+        163,
+        149,
+        149,
+        150,
+        27,
+        41,
+        42,
+        28,
+        28,
+        29
+      ],
+      "marker_sums": [
+        39,
+        74,
+        38,
+        42,
+        42,
+        45,
+        39,
+        74,
+        38,
+        42,
+        42,
+        45,
+        39,
+        74,
+        38,
+        42,
+        42,
+        45
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "rows": 12,
+      "length": 98,
+      "markers": 4,
+      "id_sums": [
+        890171,
+        906199,
+        848207,
+        867239,
+        872739,
+        855677,
+        588796,
+        604824,
+        546832,
+        565864,
+        571364,
+        554302
+      ],
+      "tokens": [
+        83,
+        97,
+        98,
+        84,
+        84,
+        85,
+        41,
+        55,
+        56,
+        42,
+        42,
+        43
+      ],
+      "marker_sums": [
+        39,
+        74,
+        38,
+        42,
+        42,
+        45,
+        39,
+        74,
+        38,
+        42,
+        42,
+        45
+      ],
+      "qtypes": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
