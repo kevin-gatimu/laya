@@ -12,6 +12,10 @@ use laya::hooks::{
     clear_default_hooks, set_default_hooks,
 };
 use laya::laya_engine::LayaEngine;
+use laya::laya_options::LayaCheckpoint;
+use laya::laya_router::{
+    BatchRequest, LayaPredictor, LayaRouter, LayaRouterOptions, RouteDecision,
+};
 use laya::questions::QuestionSet;
 use laya::{LayaError, LayaResult};
 use serde_json::{Value, json};
@@ -28,9 +32,35 @@ const TOLERANCE: f64 = 2e-4;
 pub struct Recording {
     trace: Arc<Mutex<Vec<Value>>>,
     runs: Arc<Mutex<HashMap<String, usize>>>,
+    /// How many times each (hook id, event) has run: what an op's `on_call` is compared with.
+    calls: Arc<Mutex<HashMap<(String, &'static str), usize>>>,
+    /// A router case: each entry also names the decision and the checkpoint of its context.
+    router: bool,
+}
+
+/// The checkpoint names a router sets as `ctx.model`; the stub agent's own contexts carry a path.
+const CHECKPOINTS: [&str; 3] = ["english", "multilingual", "typed-decisions"];
+
+fn decision_json(decision: &RouteDecision) -> Value {
+    json!({"model": decision.model.subdir(), "reason": decision.reason})
 }
 
 impl Recording {
+    /// A recording of a router case, whose trace entries carry `decision` and `model`.
+    pub fn for_router() -> Self {
+        Self {
+            router: true,
+            ..Self::default()
+        }
+    }
+
+    fn next_call(&self, id: &str, event: HookEvent) -> usize {
+        let mut calls = self.calls.lock().unwrap();
+        let count = calls.entry((id.to_string(), event.as_str())).or_insert(0);
+        *count += 1;
+        *count
+    }
+
     fn entry(&self, id: &str, event: HookEvent, ctx: &PredictContext) -> Value {
         let run = {
             let mut runs = self.runs.lock().unwrap();
@@ -44,7 +74,7 @@ impl Recording {
                 .map(|state| state.map_or(Value::Null, |s| json!(s)))
                 .collect::<Vec<_>>()
         });
-        json!({
+        let mut entry = json!({
             "hook": id,
             "event": event.as_str(),
             "n_states": ctx.states.len(),
@@ -56,7 +86,16 @@ impl Recording {
             "max_len": ctx.max_len,
             "head_max_len": ctx.head_max_len,
             "abstention": abstention,
-        })
+        });
+        if self.router {
+            entry["decision"] = ctx.decision.as_ref().map_or(Value::Null, decision_json);
+            entry["model"] = ctx
+                .model
+                .as_deref()
+                .filter(|model| CHECKPOINTS.contains(model))
+                .map_or(Value::Null, |model| json!(model));
+        }
+        entry
     }
 
     pub fn trace(&self) -> Vec<Value> {
@@ -80,10 +119,17 @@ impl SpecHook {
             .expect("hook events")
             .iter()
             .map(|(event, ops)| {
-                let name = ["on_predict_start", "on_predict_end", "on_error"]
-                    .into_iter()
-                    .find(|known| known == event)
-                    .unwrap_or_else(|| panic!("hook case event {event}"));
+                let name = [
+                    "on_predict_start",
+                    "on_predict_end",
+                    "on_error",
+                    "on_route",
+                    "on_load",
+                    "on_evict",
+                ]
+                .into_iter()
+                .find(|known| known == event)
+                .unwrap_or_else(|| panic!("hook case event {event}"));
                 (name, ops.as_array().expect("ops").clone())
             })
             .collect();
@@ -101,8 +147,9 @@ impl SpecHook {
         };
         let entry = self.recording.entry(&self.id, event, ctx);
         self.recording.trace.lock().unwrap().push(entry);
+        let nth = self.recording.next_call(&self.id, event);
         for op in ops {
-            apply(op, ctx)?;
+            apply(op, ctx, nth)?;
         }
         Ok(())
     }
@@ -127,6 +174,18 @@ impl Hook for SpecHook {
 
     fn on_error(&self, ctx: &mut PredictContext) -> Result<(), HookError> {
         self.run(HookEvent::Error, ctx)
+    }
+
+    fn on_route(&self, ctx: &mut PredictContext) -> Result<(), HookError> {
+        self.run(HookEvent::Route, ctx)
+    }
+
+    fn on_load(&self, ctx: &mut PredictContext) -> Result<(), HookError> {
+        self.run(HookEvent::Load, ctx)
+    }
+
+    fn on_evict(&self, ctx: &mut PredictContext) -> Result<(), HookError> {
+        self.run(HookEvent::Evict, ctx)
     }
 }
 
@@ -181,7 +240,14 @@ fn results_of(spec: &Value, count: usize) -> Vec<LayaResult> {
         .collect()
 }
 
-fn apply(op: &Value, ctx: &mut PredictContext) -> Result<(), HookError> {
+fn apply(op: &Value, ctx: &mut PredictContext, nth: usize) -> Result<(), HookError> {
+    // An op with `on_call` applies only the nth time its method of its hook runs.
+    if op["on_call"]
+        .as_u64()
+        .is_some_and(|only| only as usize != nth)
+    {
+        return Ok(());
+    }
     match op["op"].as_str().expect("op") {
         "skip" => {
             let results = results_of(&op["results"], ctx.states.len());
@@ -218,6 +284,15 @@ fn apply(op: &Value, ctx: &mut PredictContext) -> Result<(), HookError> {
             if let Some(results) = ctx.results.as_mut() {
                 results.pop();
             }
+        }
+        "set_decision" => {
+            ctx.decision = Some(RouteDecision {
+                model: LayaRouter::normalise_name(op["model"].as_str().expect("model"))
+                    .expect("a checkpoint name"),
+                reason: op["reason"].as_str().expect("reason").to_string(),
+                detection: None,
+                workflow: None,
+            });
         }
         other => panic!("unknown hook op {other}"),
     }
@@ -510,6 +585,248 @@ pub fn replay_hooks_case(
     }
 }
 
+/// The result digest of a router call: [`digest`] and the decision the result's routing key holds.
+fn router_digest(result: &LayaResult) -> Value {
+    let mut digest = digest(result);
+    digest["routing"] = result.routing().map_or(Value::Null, decision_json);
+    digest
+}
+
+fn requests_of(root: &Value) -> Vec<BatchRequest> {
+    let default = &root["questions"];
+    root["requests"]
+        .as_array()
+        .expect("requests")
+        .iter()
+        .map(|spec| {
+            let questions = golden_data::build_questions(spec.get("questions").unwrap_or(default))
+                .expect("questions");
+            let mut request = BatchRequest::new(spec["state"].clone(), questions);
+            if let Some(model) = spec["model"].as_str() {
+                request = request.model(model);
+            }
+            if let Some(task) = spec["task"].as_str() {
+                request = request.task(task);
+            }
+            if let Some(lang) = spec["lang"].as_str() {
+                request = request.lang(lang);
+            }
+            if let Some(max_len) = spec["max_len"].as_i64() {
+                request = request.max_len(max_len);
+            }
+            if let Some(head_max_len) = spec["head_max_len"].as_i64() {
+                request = request.head_max_len(head_max_len);
+            }
+            request
+        })
+        .collect()
+}
+
+/// Replays a recorded router case (`"path": "router.*"`): a `LayaRouter` whose every checkpoint is the
+/// one stub `engine` (the agent), with the hooks and policy the case recorded for the router and for the
+/// agent, then the same comparisons as [`replay_hooks_case`] plus the checkpoints left resident.
+pub fn replay_router_case(
+    engine: &Arc<LayaEngine>,
+    recording: &Recording,
+    where_case: &str,
+    root: &Value,
+) {
+    install_logger();
+    laya::long_prediction::reset_warnings_shown();
+    take_warnings();
+    engine.clear_parity_stub_calls();
+    let _agent_hooks = engine.hooks_installed(
+        root["agent_installed"]
+            .as_array()
+            .expect("agent_installed")
+            .iter()
+            .map(|spec| SpecHook::new(spec, recording) as HookRef),
+    );
+
+    let setup = &root["router"];
+    let mut settings = settings_of(root);
+    settings.hooks = installed_of(root, recording);
+    let checkpoint =
+        |name: &Value| LayaRouter::normalise_name(name.as_str().expect("a checkpoint"));
+    let build_errors: HashMap<String, String> = setup["build_errors"]
+        .as_object()
+        .expect("build_errors")
+        .iter()
+        .map(|(name, message)| (name.clone(), message.as_str().expect("message").to_string()))
+        .collect();
+    let agent: Arc<dyn LayaPredictor> = Arc::clone(engine) as Arc<dyn LayaPredictor>;
+    let served = Arc::clone(&agent);
+    let router = LayaRouter::with_factory(
+        LayaRouterOptions {
+            max_loaded: setup["max_loaded"].as_u64().expect("max_loaded") as usize,
+            default: checkpoint(&setup["default"]).expect("default"),
+            hooks: settings,
+            ..Default::default()
+        },
+        move |key: LayaCheckpoint, _| match build_errors.get(key.subdir()) {
+            // A failure of the build, whose message is the whole of what the caller sees.
+            Some(message) => Err(LayaError::HookFailed(HookError::new(message.clone()))),
+            None => Ok(Arc::clone(&served)),
+        },
+    )
+    .unwrap_or_else(|e| panic!("{where_case}: {e}"));
+    for name in setup["resident"].as_array().expect("resident") {
+        router
+            .attach(name.as_str().expect("name"), Arc::clone(&agent))
+            .expect("attach");
+    }
+
+    let defaults: Vec<HookRef> = root["defaults"]
+        .as_array()
+        .expect("defaults")
+        .iter()
+        .map(|spec| SpecHook::new(spec, recording) as HookRef)
+        .collect();
+    set_default_hooks(defaults);
+    let hooks = call_hooks_of(root, recording);
+    let questions = golden_data::build_questions(&root["questions"])
+        .unwrap_or_else(|e| panic!("{where_case}: {e}"));
+    let (model, task, lang) = (
+        root["model"].as_str(),
+        root["task"].as_str(),
+        root["lang"].as_str(),
+    );
+    let options = &root["options"];
+    let path = root["path"].as_str().expect("path");
+    let outcome: Result<Value, LayaError> = match path {
+        "router.route" => router
+            .route_with_hooks(
+                &root["state"],
+                Some(&questions),
+                model,
+                task,
+                lang,
+                None,
+                &hooks,
+            )
+            .map(|decision| decision_json(&decision)),
+        "router.route_batch" => router
+            .route_batch_with_hooks(&requests_of(root), &hooks)
+            .map(|decisions| Value::Array(decisions.iter().map(decision_json).collect())),
+        "router.predict" => {
+            let mut built = golden_data::recorded_predict_options(root);
+            built.hooks = hooks;
+            router
+                .predict_with_options(
+                    root["state"].clone(),
+                    &questions,
+                    model,
+                    task,
+                    lang,
+                    None,
+                    &built,
+                )
+                .map(|result| router_digest(&result))
+        }
+        "router.predict_batch" => {
+            let mut built = batch_replay::batch_options(options);
+            built.hooks = hooks;
+            router
+                .predict_batch(&requests_of(root), &built)
+                .map(|results| Value::Array(results.iter().map(router_digest).collect()))
+        }
+        "router.predict_long" => {
+            let mut built = long_replay::long_options(options);
+            built.hooks = hooks;
+            router
+                .predict_long(root["state"].clone(), &questions, &built, model, task, lang)
+                .map(|result| router_digest(&result))
+        }
+        "router.load" => router
+            .load(root["checkpoint"].as_str().expect("checkpoint"))
+            .map(|_| Value::Null),
+        "router.unload" => router
+            .unload(root["checkpoint"].as_str())
+            .map(|()| Value::Null),
+        other => panic!("{where_case}: unknown path {other}"),
+    };
+    clear_default_hooks();
+    let calls = engine.parity_stub_calls();
+    let warnings = take_warnings();
+
+    assert_eq!(
+        Value::Array(root["trace"].as_array().unwrap().clone()),
+        Value::Array(recording.trace()),
+        "{where_case}: the trace of hook events"
+    );
+    let want_warnings: Vec<&str> = root["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| w.as_str().unwrap())
+        .collect();
+    assert_eq!(want_warnings, warnings, "{where_case}: warnings");
+    assert_eq!(
+        super::stub_calls::recorded_calls(root),
+        calls,
+        "{where_case}: the stub's call log"
+    );
+    let loaded: Vec<&str> = router
+        .loaded()
+        .into_iter()
+        .map(LayaCheckpoint::subdir)
+        .collect();
+    let want_loaded: Vec<&str> = root["loaded"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|name| name.as_str().unwrap())
+        .collect();
+    assert_eq!(
+        want_loaded, loaded,
+        "{where_case}: the resident checkpoints"
+    );
+
+    match (root.get("error_type"), outcome) {
+        (None, Ok(got)) => match path {
+            "router.route" => assert_eq!(root["decision"], got, "{where_case}: the decision"),
+            "router.route_batch" => {
+                assert_eq!(root["decisions"], got, "{where_case}: the decisions")
+            }
+            "router.predict" | "router.predict_long" => {
+                assert_digest(where_case, &root["result"], &got);
+                assert_eq!(
+                    root["result"]["routing"], got["routing"],
+                    "{where_case}: the routing key"
+                );
+            }
+            "router.predict_batch" => {
+                let (want, got) = (root["results"].as_array().unwrap(), got.as_array().unwrap());
+                assert_eq!(want.len(), got.len(), "{where_case}: result count");
+                for (index, (want, got)) in want.iter().zip(got).enumerate() {
+                    assert_digest(&format!("{where_case}[{index}]"), want, got);
+                    assert_eq!(
+                        want["routing"], got["routing"],
+                        "{where_case}[{index}]: the routing key"
+                    );
+                }
+            }
+            _ => {}
+        },
+        (Some(error_type), Err(error)) => {
+            assert_eq!(
+                root["error_message"].as_str().unwrap(),
+                error.original().to_string(),
+                "{where_case}: Python's {error_type}"
+            );
+            assert_eq!(
+                root["context_message"].as_str().map(str::to_string),
+                error.hook_error().map(ToString::to_string),
+                "{where_case}: the error's context"
+            );
+        }
+        (Some(error_type), Ok(_)) => {
+            panic!("{where_case}: Python raised {error_type}, Rust returned")
+        }
+        (None, Err(error)) => panic!("{where_case}: Python returned, Rust failed: {error}"),
+    }
+}
+
 /// Replays every recorded hooks case of every selected checkpoint, each on an engine built with the
 /// hooks and policy the case recorded. The cases that install process-wide default hooks are
 /// replayed (`with_defaults`) or left out of it: a caller replaying them must be the only test of
@@ -523,7 +840,7 @@ pub fn replay_all(with_defaults: bool) -> usize {
             continue;
         }
         // One engine per hook policy: loading a tokenizer is the slow part of a case.
-        let mut by_policy: HashMap<(bool, bool, Option<u64>), LayaEngine> = HashMap::new();
+        let mut by_policy: HashMap<(bool, bool, Option<u64>), Arc<LayaEngine>> = HashMap::new();
         for case in golden
             .index()
             .into_iter()
@@ -534,8 +851,20 @@ pub fn replay_all(with_defaults: bool) -> usize {
             if has_defaults != with_defaults {
                 continue;
             }
-            let recording = Recording::default();
-            let settings = settings_of(&root);
+            let is_router = root["path"]
+                .as_str()
+                .is_some_and(|p| p.starts_with("router."));
+            let recording = if is_router {
+                Recording::for_router()
+            } else {
+                Recording::default()
+            };
+            // A router case's policy is the router's; its stub agent keeps the default one.
+            let settings = if is_router {
+                HookSettings::default()
+            } else {
+                settings_of(&root)
+            };
             let key = (
                 settings.hooks_raise,
                 settings.hooks_concurrent,
@@ -544,12 +873,16 @@ pub fn replay_all(with_defaults: bool) -> usize {
             let engine = match by_policy.entry(key) {
                 Entry::Occupied(engine) => engine.into_mut(),
                 Entry::Vacant(slot) => match engines::load_stub_with_hooks(checkpoint, settings) {
-                    Some(engine) => slot.insert(engine),
+                    Some(engine) => slot.insert(Arc::new(engine)),
                     None => break,
                 },
             };
             let where_case = format!("{}/{case}", checkpoint.subdir());
-            replay_hooks_case(engine, &recording, &where_case, &root);
+            if is_router {
+                replay_router_case(engine, &recording, &where_case, &root);
+            } else {
+                replay_hooks_case(engine, &recording, &where_case, &root);
+            }
             replayed += 1;
         }
     }

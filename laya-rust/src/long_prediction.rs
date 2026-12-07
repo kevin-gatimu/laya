@@ -47,7 +47,10 @@ pub struct LongOptions {
     pub lang: Option<String>,
     /// Per-call hooks, and `hooks_raise` / `hooks_timeout` overrides, appended after the engine's
     /// own. They wrap the inference that answers the state: a state that fits one window sees one
-    /// call with the state, a longer one a call whose states are the windows. See [`crate::hooks`].
+    /// call with the state, a longer one a call whose states are the windows. On
+    /// `LayaRouter::predict_long` they wrap the whole route and scan, which the router's hooks see
+    /// as one state; the engine runs the scan with its own installed hooks only. See
+    /// [`crate::hooks`].
     pub hooks: CallHooks,
 }
 

@@ -12,6 +12,10 @@
 //! A call runs, in this order, the process-wide defaults ([`set_default_hooks`]), the hooks installed
 //! on the engine ([`crate::LayaEngine::add_hook`]) and the per-call hooks ([`CallHooks`]).
 //!
+//! A [`crate::LayaRouter`] has its own installed hooks and policy ([`crate::LayaRouterOptions::hooks`])
+//! and fires the same events around a routed call, plus `on_route`, `on_load` and `on_evict`. The
+//! engine it serves runs its own installed hooks for the nested call, without the defaults.
+//!
 //! ## What differs from Python
 //!
 //! * No `AsyncHook`: the crate has no async runtime. A hook that needs a future blocks on its own.
@@ -635,12 +639,10 @@ pub fn clear_default_hooks() {
 /// While alive, calls on this thread compose without the process-wide defaults: an outer call
 /// that already ran them (the router) makes the engine calls it issues skip them, so they run
 /// once. Python's `_SKIP_DEFAULTS` context variable; the hook thread of a timeout inherits it.
-#[allow(dead_code)] // entered by the router paths
 pub(crate) struct SkipDefaults {
     previous: bool,
 }
 
-#[allow(dead_code)] // entered by the router paths
 impl SkipDefaults {
     pub(crate) fn enter() -> Self {
         Self::set(true)

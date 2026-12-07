@@ -1,0 +1,119 @@
+{
+  "name": "router_load_defaults_and_installed_only",
+  "path": "router.load",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "checkpoint": "english",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [
+    {
+      "id": "D",
+      "events": {
+        "on_load": [],
+        "on_evict": []
+      }
+    }
+  ],
+  "installed": [
+    {
+      "id": "I",
+      "events": {
+        "on_load": [],
+        "on_evict": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 1,
+    "default": "multilingual",
+    "resident": [
+      "multilingual"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "warnings": [],
+  "loaded": [
+    "english"
+  ],
+  "trace": [
+    {
+      "hook": "D",
+      "event": "on_evict",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": "multilingual"
+    },
+    {
+      "hook": "I",
+      "event": "on_evict",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": "multilingual"
+    },
+    {
+      "hook": "D",
+      "event": "on_load",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": "english"
+    },
+    {
+      "hook": "I",
+      "event": "on_load",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": "english"
+    }
+  ],
+  "stub_calls": []
+}

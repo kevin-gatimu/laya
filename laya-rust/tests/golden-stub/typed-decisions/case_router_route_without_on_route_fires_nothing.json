@@ -1,0 +1,52 @@
+{
+  "name": "router_route_without_on_route_fires_nothing",
+  "path": "router.route",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+  "model": "english",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "decision": {
+    "model": "english",
+    "reason": "explicit model='english'"
+  },
+  "warnings": [],
+  "loaded": [],
+  "trace": [],
+  "stub_calls": []
+}

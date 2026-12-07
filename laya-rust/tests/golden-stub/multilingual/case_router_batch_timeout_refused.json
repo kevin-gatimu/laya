@@ -1,0 +1,69 @@
+{
+  "name": "router_batch_timeout_refused",
+  "path": "router.predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "requests": [
+    {
+      "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+      "model": "english"
+    },
+    {
+      "state": "The app crashes whenever I open the settings page.",
+      "model": "multilingual"
+    },
+    {
+      "state": "Please reset my password.",
+      "model": "english"
+    }
+  ],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": -1.5
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [
+      "english",
+      "multilingual"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "error_type": "ValueError",
+  "error_message": "hooks_timeout must be a positive finite number or None; got -1.5",
+  "context_message": null,
+  "warnings": [],
+  "loaded": [
+    "english",
+    "multilingual"
+  ],
+  "trace": [],
+  "stub_calls": []
+}

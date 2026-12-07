@@ -1,0 +1,517 @@
+{
+  "name": "router_batch_start_rewrites_questions_and_splits",
+  "path": "router.predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    },
+    "dept": {
+      "type": "choice",
+      "instructions": "Which department should handle this?",
+      "criteria": {
+        "billing": "invoices, payments, double charges, refunds",
+        "technical": "bugs, outages, integration errors",
+        "account": "logins, seats, plan changes"
+      }
+    }
+  },
+  "requests": [
+    {
+      "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+      "model": "english"
+    },
+    {
+      "state": "The app crashes whenever I open the settings page.",
+      "model": "multilingual"
+    },
+    {
+      "state": "Please reset my password.",
+      "model": "english"
+    }
+  ],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Drop",
+      "events": {
+        "on_predict_start": [
+          {
+            "op": "remove_question",
+            "id": "dept",
+            "on_call": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [
+      "english",
+      "multilingual"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [
+    {
+      "id": "A",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "kind": "hooks",
+  "results": [
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 79,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent"
+      ],
+      "noul": {
+        "urgent": 0.9797
+      },
+      "window": {
+        "urgent": null
+      },
+      "abstention": {
+        "urgent": null
+      },
+      "routing": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      }
+    },
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 96,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent",
+        "dept"
+      ],
+      "noul": {
+        "urgent": 0.0003
+      },
+      "window": {
+        "urgent": null,
+        "dept": null
+      },
+      "abstention": {
+        "urgent": null,
+        "dept": null
+      },
+      "routing": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'"
+      }
+    },
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 86,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent",
+        "dept"
+      ],
+      "noul": {
+        "urgent": 0.0003
+      },
+      "window": {
+        "urgent": null,
+        "dept": null
+      },
+      "abstention": {
+        "urgent": null,
+        "dept": null
+      },
+      "routing": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      }
+    }
+  ],
+  "warnings": [],
+  "loaded": [
+    "english",
+    "multilingual"
+  ],
+  "trace": [
+    {
+      "hook": "Drop",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "Drop",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 2,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 79,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 2,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 3,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 86,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 3,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null,
+        null
+      ],
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 86,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null,
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 79,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "Drop",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 4,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'"
+      },
+      "model": "multilingual"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 4,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'"
+      },
+      "model": "multilingual"
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 5,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "A",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 96,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 5,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null,
+        null
+      ],
+      "decision": null,
+      "model": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 96,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 4,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null,
+        null
+      ],
+      "decision": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'"
+      },
+      "model": "multilingual"
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 1,
+      "length": 79,
+      "markers": 2,
+      "id_sums": [
+        4335275
+      ],
+      "tokens": [
+        79
+      ],
+      "marker_sums": [
+        36
+      ],
+      "qtypes": [
+        2
+      ]
+    },
+    {
+      "rows": 2,
+      "length": 48,
+      "markers": 3,
+      "id_sums": [
+        1748027,
+        3873975
+      ],
+      "tokens": [
+        38,
+        48
+      ],
+      "marker_sums": [
+        36,
+        64
+      ],
+      "qtypes": [
+        2,
+        0
+      ]
+    },
+    {
+      "rows": 2,
+      "length": 53,
+      "markers": 3,
+      "id_sums": [
+        1807012,
+        3932960
+      ],
+      "tokens": [
+        43,
+        53
+      ],
+      "marker_sums": [
+        36,
+        64
+      ],
+      "qtypes": [
+        2,
+        0
+      ]
+    }
+  ]
+}

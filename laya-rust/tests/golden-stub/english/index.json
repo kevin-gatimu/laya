@@ -1073,5 +1073,719 @@
     "file": "case_hooks_long_defaults_installed_call_order.json",
     "expects_error": false,
     "kind": "hooks"
+  },
+  {
+    "name": "router_route_without_on_route_fires_nothing",
+    "file": "case_router_route_without_on_route_fires_nothing.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_observes",
+    "file": "case_router_route_observes.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_detects_without_a_model",
+    "file": "case_router_route_detects_without_a_model.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_replaces_the_decision",
+    "file": "case_router_route_replaces_the_decision.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_per_call_hook",
+    "file": "case_router_route_per_call_hook.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_order_composition",
+    "file": "case_router_route_order_composition.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_failure_raises",
+    "file": "case_router_route_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_failure_warns",
+    "file": "case_router_route_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_failure_inherits_the_router",
+    "file": "case_router_route_failure_inherits_the_router.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_timeout_raises",
+    "file": "case_router_route_timeout_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_timeout_warns",
+    "file": "case_router_route_timeout_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_timeout_refused_without_on_route",
+    "file": "case_router_route_timeout_refused_without_on_route.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_unknown_model_fires_nothing",
+    "file": "case_router_route_unknown_model_fires_nothing.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_per_request",
+    "file": "case_router_route_batch_per_request.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_replaces_decisions",
+    "file": "case_router_route_batch_replaces_decisions.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_without_on_route_fires_nothing",
+    "file": "case_router_route_batch_without_on_route_fires_nothing.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_empty_skips_the_timeout_check",
+    "file": "case_router_route_batch_empty_skips_the_timeout_check.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_timeout_refused",
+    "file": "case_router_route_batch_timeout_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_null_state_after_the_first",
+    "file": "case_router_route_batch_null_state_after_the_first.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_failure_stops",
+    "file": "case_router_route_batch_failure_stops.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_route_batch_failure_warns",
+    "file": "case_router_route_batch_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_event_order",
+    "file": "case_router_predict_event_order.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_resident_fires_no_load",
+    "file": "case_router_predict_resident_fires_no_load.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_detects_the_route",
+    "file": "case_router_predict_detects_the_route.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_order_composition",
+    "file": "case_router_predict_order_composition.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_defaults_do_not_reach_the_agent",
+    "file": "case_router_predict_defaults_do_not_reach_the_agent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_per_call_hooks_stay_on_the_router",
+    "file": "case_router_predict_per_call_hooks_stay_on_the_router.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_replaced_decision_is_used",
+    "file": "case_router_predict_replaced_decision_is_used.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_skips_inference",
+    "file": "case_router_predict_start_skips_inference.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_sets_the_budget",
+    "file": "case_router_predict_start_sets_the_budget.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_rewrites_the_state",
+    "file": "case_router_predict_start_rewrites_the_state.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_removes_a_question",
+    "file": "case_router_predict_start_removes_a_question.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_call_budget_reaches_the_agent",
+    "file": "case_router_predict_call_budget_reaches_the_agent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_end_replaces_the_result",
+    "file": "case_router_predict_end_replaces_the_result.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_end_leaves_no_result",
+    "file": "case_router_predict_end_leaves_no_result.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_gate_before_end",
+    "file": "case_router_predict_gate_before_end.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_gate_covers_a_cached_result",
+    "file": "case_router_predict_gate_covers_a_cached_result.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_min_confidence_refused_before_hooks",
+    "file": "case_router_predict_min_confidence_refused_before_hooks.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_failure_raises",
+    "file": "case_router_predict_start_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_failure_warns",
+    "file": "case_router_predict_start_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_start_failure_inherits_the_router",
+    "file": "case_router_predict_start_failure_inherits_the_router.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_end_failure_raises",
+    "file": "case_router_predict_end_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_end_failure_warns",
+    "file": "case_router_predict_end_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_agent_failure_fires_error_events",
+    "file": "case_router_predict_agent_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_agent_failure_end_failure_chains",
+    "file": "case_router_predict_agent_failure_end_failure_chains.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_agent_failure_error_failure_chains",
+    "file": "case_router_predict_agent_failure_error_failure_chains.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_error_and_end_failures_chain",
+    "file": "case_router_predict_error_and_end_failures_chain.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_error_hook_failure_warns",
+    "file": "case_router_predict_error_hook_failure_warns.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_route_failure_fires_error_events",
+    "file": "case_router_predict_route_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_unknown_model_fires_error_events",
+    "file": "case_router_predict_unknown_model_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_load_failure_fires_error_events",
+    "file": "case_router_predict_load_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_load_hook_failure_fires_error_events",
+    "file": "case_router_predict_load_hook_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_load_hook_failure_warns",
+    "file": "case_router_predict_load_hook_failure_warns.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_answer_then_start_failure_closes_the_call",
+    "file": "case_router_predict_answer_then_start_failure_closes_the_call.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_evicts_the_least_recently_used",
+    "file": "case_router_predict_evicts_the_least_recently_used.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_loads_once",
+    "file": "case_router_predict_loads_once.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_timeout_raises",
+    "file": "case_router_predict_timeout_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_timeout_warns",
+    "file": "case_router_predict_timeout_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_timeout_inherits_the_router",
+    "file": "case_router_predict_timeout_inherits_the_router.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_timeout_call_over_router",
+    "file": "case_router_predict_timeout_call_over_router.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_timeout_zero_refused",
+    "file": "case_router_predict_timeout_zero_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_predict_not_concurrent",
+    "file": "case_router_predict_not_concurrent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_event_order",
+    "file": "case_router_batch_event_order.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_loads_between_groups",
+    "file": "case_router_batch_loads_between_groups.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_evicts_between_groups",
+    "file": "case_router_batch_evicts_between_groups.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_load_failure_is_outside_the_try",
+    "file": "case_router_batch_load_failure_is_outside_the_try.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_defaults_do_not_reach_the_agent",
+    "file": "case_router_batch_defaults_do_not_reach_the_agent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_per_call_hooks",
+    "file": "case_router_batch_per_call_hooks.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_replaced_decisions_regroup",
+    "file": "case_router_batch_replaced_decisions_regroup.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_chunked",
+    "file": "case_router_batch_chunked.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_all_cached",
+    "file": "case_router_batch_start_all_cached.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_caches_one_request",
+    "file": "case_router_batch_start_caches_one_request.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_rewrites_questions_and_splits",
+    "file": "case_router_batch_start_rewrites_questions_and_splits.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_sets_a_budget_and_splits",
+    "file": "case_router_batch_start_sets_a_budget_and_splits.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_request_budget_seeds_the_context",
+    "file": "case_router_batch_request_budget_seeds_the_context.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_gate_before_end",
+    "file": "case_router_batch_gate_before_end.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_end_drops_a_result",
+    "file": "case_router_batch_end_drops_a_result.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_empty",
+    "file": "case_router_batch_empty.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_null_state_after_the_first",
+    "file": "case_router_batch_null_state_after_the_first.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_timeout_refused",
+    "file": "case_router_batch_timeout_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_timeout_raises",
+    "file": "case_router_batch_timeout_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_not_concurrent",
+    "file": "case_router_batch_not_concurrent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_failure_fails_the_started_requests",
+    "file": "case_router_batch_start_failure_fails_the_started_requests.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_start_failure_warns",
+    "file": "case_router_batch_start_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_agent_failure_fires_error_events",
+    "file": "case_router_batch_agent_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_agent_failure_fails_a_cached_request",
+    "file": "case_router_batch_agent_failure_fails_a_cached_request.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_agent_failure_keeps_the_last_hook_failure",
+    "file": "case_router_batch_agent_failure_keeps_the_last_hook_failure.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_agent_failure_end_failures_chain",
+    "file": "case_router_batch_agent_failure_end_failures_chain.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_end_failure_is_raised_after_every_end_ran",
+    "file": "case_router_batch_end_failure_is_raised_after_every_end_ran.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_first_end_failure_wins",
+    "file": "case_router_batch_first_end_failure_wins.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_batch_end_failure_warns",
+    "file": "case_router_batch_end_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_fits_one_window",
+    "file": "case_router_long_fits_one_window.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_windows_reach_only_the_agent",
+    "file": "case_router_long_windows_reach_only_the_agent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_window_options",
+    "file": "case_router_long_window_options.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_defaults_do_not_reach_the_agent",
+    "file": "case_router_long_defaults_do_not_reach_the_agent.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_start_answers_the_document",
+    "file": "case_router_long_start_answers_the_document.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_start_rewrites_the_state",
+    "file": "case_router_long_start_rewrites_the_state.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_start_failure_raises",
+    "file": "case_router_long_start_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_end_replaces_the_result",
+    "file": "case_router_long_end_replaces_the_result.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_per_call_hooks",
+    "file": "case_router_long_per_call_hooks.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_unknown_model_fires_error_events",
+    "file": "case_router_long_unknown_model_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_long_agent_failure_fires_error_events",
+    "file": "case_router_long_agent_failure_fires_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_fires_on_load",
+    "file": "case_router_load_fires_on_load.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_resident_fires_nothing",
+    "file": "case_router_load_resident_fires_nothing.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_evicts_then_loads",
+    "file": "case_router_load_evicts_then_loads.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_defaults_and_installed_only",
+    "file": "case_router_load_defaults_and_installed_only.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_build_failure_fires_nothing",
+    "file": "case_router_load_build_failure_fires_nothing.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_unknown_name",
+    "file": "case_router_load_unknown_name.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_hook_failure_raises",
+    "file": "case_router_load_hook_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_hook_failure_warns",
+    "file": "case_router_load_hook_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_timeout_raises",
+    "file": "case_router_load_timeout_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_load_evict_failure_raises_before_on_load",
+    "file": "case_router_load_evict_failure_raises_before_on_load.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_one",
+    "file": "case_router_unload_one.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_all_least_recently_used_first",
+    "file": "case_router_unload_all_least_recently_used_first.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_not_resident_fires_nothing",
+    "file": "case_router_unload_not_resident_fires_nothing.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_unknown_name",
+    "file": "case_router_unload_unknown_name.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_hook_failure_raises",
+    "file": "case_router_unload_hook_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_hook_failure_warns",
+    "file": "case_router_unload_hook_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "router_unload_defaults_and_installed_only",
+    "file": "case_router_unload_defaults_and_installed_only.json",
+    "expects_error": false,
+    "kind": "hooks"
   }
 ]
