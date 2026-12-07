@@ -744,5 +744,425 @@
     "file": "case_calibration_batch_min_confidence.json",
     "expects_error": false,
     "kind": "batch"
+  },
+  {
+    "name": "hooks_order_composition",
+    "file": "case_hooks_order_composition.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_watch_predict",
+    "file": "case_hooks_watch_predict.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_watch_batch",
+    "file": "case_hooks_watch_batch.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_watch_batch_chunked",
+    "file": "case_hooks_watch_batch_chunked.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_watch_empty_states",
+    "file": "case_hooks_watch_empty_states.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_watch_empty_questions",
+    "file": "case_hooks_watch_empty_questions.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_only_the_events_a_hook_has",
+    "file": "case_hooks_only_the_events_a_hook_has.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_repairs_null_state",
+    "file": "case_hooks_start_repairs_null_state.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_null_state_error_events",
+    "file": "case_hooks_null_state_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_predict_null_state_error_events",
+    "file": "case_hooks_predict_null_state_error_events.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_rewrites_states",
+    "file": "case_hooks_start_rewrites_states.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_removes_question",
+    "file": "case_hooks_start_removes_question.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_sets_max_len",
+    "file": "case_hooks_start_sets_max_len.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_end_drops_a_result",
+    "file": "case_hooks_end_drops_a_result.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_end_replaces_results",
+    "file": "case_hooks_end_replaces_results.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_predict",
+    "file": "case_hooks_skip_predict.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_batch_one_per_state",
+    "file": "case_hooks_skip_batch_one_per_state.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_batch_one_for_the_call",
+    "file": "case_hooks_skip_batch_one_for_the_call.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_batch_wrong_count",
+    "file": "case_hooks_skip_batch_wrong_count.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_batch_wrong_count_warns",
+    "file": "case_hooks_skip_batch_wrong_count_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_skip_empty_states",
+    "file": "case_hooks_skip_empty_states.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_failure_raises",
+    "file": "case_hooks_start_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_start_failure_warns",
+    "file": "case_hooks_start_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_end_failure_raises",
+    "file": "case_hooks_end_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_end_failure_warns",
+    "file": "case_hooks_end_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_end_failure_after_error_chains",
+    "file": "case_hooks_end_failure_after_error_chains.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_error_hook_failure_chains",
+    "file": "case_hooks_error_hook_failure_chains.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_error_and_end_failures_chain",
+    "file": "case_hooks_error_and_end_failures_chain.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_error_hook_failure_warns",
+    "file": "case_hooks_error_hook_failure_warns.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_call_hook_failure_raises",
+    "file": "case_hooks_call_hook_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_call_hook_failure_warns",
+    "file": "case_hooks_call_hook_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_failure_text_names_the_adapter",
+    "file": "case_hooks_failure_text_names_the_adapter.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_raise_call_true_over_engine_false",
+    "file": "case_hooks_raise_call_true_over_engine_false.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_raise_call_false_over_engine_true",
+    "file": "case_hooks_raise_call_false_over_engine_true.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_raise_inherits_the_engine",
+    "file": "case_hooks_raise_inherits_the_engine.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_gate_before_end",
+    "file": "case_hooks_gate_before_end.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_raises",
+    "file": "case_hooks_timeout_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_warns",
+    "file": "case_hooks_timeout_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_inherits_the_engine",
+    "file": "case_hooks_timeout_inherits_the_engine.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_call_over_engine",
+    "file": "case_hooks_timeout_call_over_engine.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_fast_hook",
+    "file": "case_hooks_timeout_fast_hook.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_text_uses_percent_g",
+    "file": "case_hooks_timeout_text_uses_percent_g.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_zero_refused",
+    "file": "case_hooks_timeout_zero_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_negative_refused",
+    "file": "case_hooks_timeout_negative_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_nan_refused",
+    "file": "case_hooks_timeout_nan_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_infinite_refused",
+    "file": "case_hooks_timeout_infinite_refused.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_timeout_refused_after_min_confidence",
+    "file": "case_hooks_timeout_refused_after_min_confidence.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_not_concurrent_runs_in_order",
+    "file": "case_hooks_not_concurrent_runs_in_order.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_fits_one_window",
+    "file": "case_hooks_long_fits_one_window.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_windows_are_states",
+    "file": "case_hooks_long_windows_are_states.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_windows_chunked",
+    "file": "case_hooks_long_windows_chunked.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_skip_fits_one_window",
+    "file": "case_hooks_long_skip_fits_one_window.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_skip_answers_the_document",
+    "file": "case_hooks_long_skip_answers_the_document.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_skip_one_per_window",
+    "file": "case_hooks_long_skip_one_per_window.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_skip_wrong_count",
+    "file": "case_hooks_long_skip_wrong_count.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_reverses_results",
+    "file": "case_hooks_long_end_reverses_results.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_copies_results",
+    "file": "case_hooks_long_end_copies_results.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_replaces_results",
+    "file": "case_hooks_long_end_replaces_results.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_drops_a_result",
+    "file": "case_hooks_long_end_drops_a_result.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_start_rewrites_the_windows",
+    "file": "case_hooks_long_start_rewrites_the_windows.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_start_leaves_no_states",
+    "file": "case_hooks_long_start_leaves_no_states.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_start_removes_a_question",
+    "file": "case_hooks_long_start_removes_a_question.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_start_narrows_the_budget",
+    "file": "case_hooks_long_start_narrows_the_budget.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_fits_start_narrows_the_budget",
+    "file": "case_hooks_long_fits_start_narrows_the_budget.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_start_failure_raises",
+    "file": "case_hooks_long_start_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_unsupported_aggregate",
+    "file": "case_hooks_long_unsupported_aggregate.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_failure_warns",
+    "file": "case_hooks_long_end_failure_warns.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_end_failure_raises",
+    "file": "case_hooks_long_end_failure_raises.json",
+    "expects_error": true,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_per_call_hooks_see_the_windows",
+    "file": "case_hooks_long_per_call_hooks_see_the_windows.json",
+    "expects_error": false,
+    "kind": "hooks"
+  },
+  {
+    "name": "hooks_long_defaults_installed_call_order",
+    "file": "case_hooks_long_defaults_installed_call_order.json",
+    "expects_error": false,
+    "kind": "hooks"
   }
 ]

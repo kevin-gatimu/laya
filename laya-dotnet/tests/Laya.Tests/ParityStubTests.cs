@@ -21,7 +21,8 @@ namespace Laya.Tests;
 /// (<c>tools/check_test_skips.py</c>) fails the run.
 /// </para>
 /// </remarks>
-public sealed class ParityStubTests(ParityStubEngines engines) : IClassFixture<ParityStubEngines>
+[Collection(WarningStateCollection.Name)]   // the hook traces reset the warning registry and set process-wide default hooks
+public sealed partial class ParityStubTests(ParityStubEngines engines) : IClassFixture<ParityStubEngines>
 {
     public static IEnumerable<object[]> Checkpoints() =>
         TestArtifacts.ParityCheckpoints.Select(checkpoint => new object[] { checkpoint });
@@ -58,6 +59,7 @@ public sealed class ParityStubTests(ParityStubEngines engines) : IClassFixture<P
             Assert.Contains(index, info => info.Kind == kind && !info.ExpectsError);
             Assert.Contains(index, info => info.Kind == kind && info.ExpectsError);
         }
+        Assert.Contains(index, info => info.Kind == "hooks");
         Assert.Contains(index, info => info.Kind == "shortlist");
     }
 
@@ -463,9 +465,29 @@ public sealed class ParityStubEngines : IDisposable
         }
     }
 
+    private readonly Dictionary<(LayaCheckpoint, bool, bool, double?), LayaEngine> _hooked = [];
+
+    /// <summary>A stub engine with the hook policy a recorded hook case ran under (concurrency is fixed when an engine is built).</summary>
+    internal LayaEngine Hooked(LayaCheckpoint checkpoint, bool raise, bool concurrent, double? timeout)
+    {
+        lock (_gate)
+        {
+            if (!_hooked.TryGetValue((checkpoint, raise, concurrent, timeout), out var engine))
+            {
+                engine = LayaEngine.CreateWithParityStub(TestArtifacts.For(checkpoint).Directory, new LayaOptions
+                {
+                    HooksRaise = raise, HooksConcurrent = concurrent, HooksTimeout = timeout,
+                });
+                _hooked[(checkpoint, raise, concurrent, timeout)] = engine;
+            }
+            return engine;
+        }
+    }
+
     /// <inheritdoc/>
     public void Dispose()
     {
         foreach (var engine in _engines.Values) engine.Dispose();
+        foreach (var engine in _hooked.Values) engine.Dispose();
     }
 }

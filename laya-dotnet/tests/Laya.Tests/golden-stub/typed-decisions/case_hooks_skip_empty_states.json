@@ -1,0 +1,94 @@
+{
+  "name": "hooks_skip_empty_states",
+  "path": "predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "states": [],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Cache",
+      "events": {
+        "on_predict_start": [
+          {
+            "op": "skip",
+            "results": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "kind": "hooks",
+  "results": [],
+  "warnings": [],
+  "trace": [
+    {
+      "hook": "Cache",
+      "event": "on_predict_start",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 0,
+      "results": 0,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": []
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 0,
+      "results": 0,
+      "error": null,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": []
+    }
+  ],
+  "stub_calls": []
+}

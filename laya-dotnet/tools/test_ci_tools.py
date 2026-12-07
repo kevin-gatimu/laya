@@ -163,7 +163,7 @@ class StubModeTests(unittest.TestCase):
             dump.BATCH_CASES, dump.BATCH_ERROR_CASES, dump.MIN_CONFIDENCE_CASES, dump.MIN_CONFIDENCE_ERROR_CASES,
             dump.LANG_CASES, dump.BUDGET_CASES, dump.BUDGET_ERROR_CASES, dump.LANG_BATCH_CASES,
             dump.LANG_BATCH_ERROR_CASES, dump.LANG_LONG_CASES, dump.CALIBRATION_CASES, dump.CALIBRATION_BATCH_CASES,
-            dump.CALIBRATION_LONG_CASES) for case in cases}
+            dump.CALIBRATION_LONG_CASES, dump.HOOK_CASES) for case in cases}
         self.assertEqual(every, set(recorded))
         self.assertLessEqual(dump.parity_subset(), every)
         self.assertTrue(dump.parity_subset())
@@ -171,6 +171,16 @@ class StubModeTests(unittest.TestCase):
         refusals = {case["name"] for cases, expects_error, _, _ in dump.stub_case_groups() if expects_error
                     for case in cases}
         self.assertFalse(refusals & dump.parity_subset())
+
+    def test_hook_cases_are_recorded_by_the_shared_recorder_with_the_stub_log(self):
+        log = ["call"]
+        groups = [g for g in dump.stub_case_groups(log) if g[2] == "hooks"]
+        self.assertEqual(1, len(groups))
+        cases, _, _, recorder = groups[0]
+        self.assertEqual(dump.HOOK_CASES, cases)
+        with patch.object(dump, "record_hooks_case", return_value={"name": "x"}) as record,                 patch.object(dump, "with_lang_temperatures"), patch.object(dump, "with_calibration"):
+            self.assertEqual({"name": "x"}, recorder("agent", cases[0], False))
+        record.assert_called_once_with("agent", cases[0], log)
 
     def test_snapshot_fetches_only_the_config_and_the_tokenizer(self):
         import huggingface_hub

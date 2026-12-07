@@ -36,7 +36,8 @@ the stub.
 Stub mode: the genuine `ONNXAgent` is built with `onnxruntime.InferenceSession` patched to return the
 stub session of laya-go/scripts/gen_go_fixtures.py (`_plan_session`, imported, not copied), whose outputs
 are a function of the integers it is fed. Every case of every family (plain, shortlist, long, batch; error
-cases included) is recorded with the stub's call log, so the SDK stubs can be compared with it exactly.
+cases included) is recorded with the stub's call log, so the SDK stubs can be compared with it exactly. The
+`hooks` family (tools/hook_cases.py) records the ordered event trace of Python's own hooks over the same stub.
 """
 
 import argparse
@@ -75,6 +76,7 @@ from golden_cases import (  # noqa: E402
 )
 
 import hashing_embedder  # noqa: E402
+from hook_cases import HOOK_CASES, record_hooks_case  # noqa: E402
 
 from laya.agent import Agent, _fix_tokenizer_config  # noqa: E402
 from laya.common import (  # noqa: E402
@@ -865,8 +867,17 @@ def record_stub_port(path: str) -> None:
     dump({"generator": "tools/dump_golden.py --stub", "vectors": vectors}, path)
 
 
-def stub_case_groups() -> list:
-    """Every case of every family as (cases, expects_error, kind, recorder), in the order of the stub index."""
+def record_hooks(agent, case: dict, log=None) -> dict:
+    """A hook trace on the stub agent, with the checkpoint's own temperatures: an earlier case's calibration or language
+    table must not leak into it (the families before it set theirs per case, and this one sets none)."""
+    with_lang_temperatures(agent, {})
+    with_calibration(agent, {})
+    return record_hooks_case(agent, case, log)
+
+
+def stub_case_groups(log=None) -> list:
+    """Every case of every family as (cases, expects_error, kind, recorder), in the order of the stub index. `log` is
+    the stub's call log, which the hook recorder clears and reads itself."""
     def batch(agent, case, expects_error):
         return record_batch_case(None, case, expects_error, onnx=agent)
 
@@ -882,6 +893,8 @@ def stub_case_groups() -> list:
         (LANG_LONG_CASES, False, "long", lambda agent, case, expects_error: record_long_case(None, case, onnx=agent)),
         (CALIBRATION_LONG_CASES, False, "long", lambda agent, case, expects_error: record_long_case(None, case, onnx=agent)),
         *[(cases, expects_error, "batch", batch) for cases, expects_error in batch_case_groups()],
+        # Hook event traces (tools/hook_cases.py): no real-weights counterpart, the stub carries them.
+        (HOOK_CASES, False, "hooks", lambda agent, case, expects_error: record_hooks(agent, case, log)),
     ]
 
 
@@ -898,12 +911,14 @@ def run_stub_checkpoint(model_dir: str, out_dir: str) -> int:
     log = []
     agent = build_stub_agent(model_dir, log)
     index = []
-    for cases, expects_error, kind, recorder in stub_case_groups():
+    for cases, expects_error, kind, recorder in stub_case_groups(log):
         for case in cases:
             del log[:]
             agent.session.last = None
             rec = recorder(agent, case, expects_error)
             rec["stub_calls"] = [dict(call) for call in log]
+            if kind == "hooks":
+                expects_error = "error_type" in rec     # a hook case may or may not end in an error
             dump(rec, os.path.join(out_dir, "case_%s.json" % case["name"]))
             entry = {"name": case["name"], "file": "case_%s.json" % case["name"], "expects_error": expects_error}
             if kind:
