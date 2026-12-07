@@ -22,7 +22,7 @@
         "on_predict_start": [
           {
             "op": "sleep",
-            "seconds": 0.9
+            "seconds": 1.8
           }
         ],
         "on_predict_end": [],
@@ -35,11 +35,11 @@
     "on_predict_start": [],
     "on_predict_end": [],
     "hooks_raise": null,
-    "hooks_timeout": 0.25
+    "hooks_timeout": 0.75
   },
   "kind": "hooks",
   "error_type": "TimeoutError",
-  "error_message": "laya: hook Slow.on_predict_start exceeded 0.25s",
+  "error_message": "laya: hook Slow.on_predict_start exceeded 0.75s",
   "context_message": null,
   "warnings": [],
   "trace": [
@@ -61,7 +61,7 @@
       "event": "on_error",
       "n_states": 1,
       "results": null,
-      "error": "laya: hook Slow.on_predict_start exceeded 0.25s",
+      "error": "laya: hook Slow.on_predict_start exceeded 0.75s",
       "usage": null,
       "elapsed": false,
       "run": 0,
@@ -74,7 +74,7 @@
       "event": "on_predict_end",
       "n_states": 1,
       "results": null,
-      "error": "laya: hook Slow.on_predict_start exceeded 0.25s",
+      "error": "laya: hook Slow.on_predict_start exceeded 0.75s",
       "usage": null,
       "elapsed": true,
       "run": 0,

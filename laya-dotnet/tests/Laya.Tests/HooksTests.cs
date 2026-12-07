@@ -506,18 +506,18 @@ public sealed class HooksTests : IDisposable
     {
         var watch = Stopwatch.StartNew();
         var error = Assert.Throws<TimeoutException>(() => _engine.Predict("hello", Questions,
-            new LayaPredictOptions { Hooks = [new Slow(TimeSpan.FromSeconds(5))], HooksTimeout = 0.05 }));
-        Assert.Equal("laya: hook Slow.on_predict_start exceeded 0.05s", error.Message);
+            new LayaPredictOptions { Hooks = [new Slow(TimeSpan.FromSeconds(5))], HooksTimeout = 0.5 }));
+        Assert.Equal("laya: hook Slow.on_predict_start exceeded 0.5s", error.Message);
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(4), "the call must not wait for the hook");
     }
 
     [Fact]
     public void TheTimeoutOfTheCallOverridesTheEnginesAndAFastHookPasses()
     {
-        _engine.HooksTimeout = 0.01;
+        _engine.HooksTimeout = 0.5;
         try
         {
-            var slow = new Slow(TimeSpan.FromMilliseconds(200));
+            var slow = new Slow(TimeSpan.FromMilliseconds(1500));
             Assert.Throws<TimeoutException>(() => _engine.Predict("hello", Questions, new LayaPredictOptions { Hooks = [slow] }));
             Assert.NotNull(_engine.Predict("hello", Questions, new LayaPredictOptions { Hooks = [slow], HooksTimeout = 30 }));
         }
@@ -528,8 +528,8 @@ public sealed class HooksTests : IDisposable
     public void ATimeoutWarnsUnderHooksRaiseFalse()
     {
         var warned = Warnings(() => _engine.Predict("hello", Questions,
-            new LayaPredictOptions { Hooks = [new Slow(TimeSpan.FromSeconds(2))], HooksTimeout = 0.05, HooksRaise = false }));
-        Assert.Equal(["laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.05s"], warned);
+            new LayaPredictOptions { Hooks = [new Slow(TimeSpan.FromSeconds(2))], HooksTimeout = 0.5, HooksRaise = false }));
+        Assert.Equal(["laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.5s"], warned);
     }
 
     [Fact]

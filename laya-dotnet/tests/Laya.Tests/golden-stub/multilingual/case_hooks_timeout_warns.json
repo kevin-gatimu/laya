@@ -22,7 +22,7 @@
         "on_predict_start": [
           {
             "op": "sleep",
-            "seconds": 0.6
+            "seconds": 1.5
           }
         ],
         "on_predict_end": []
@@ -42,7 +42,7 @@
     "on_predict_start": [],
     "on_predict_end": [],
     "hooks_raise": false,
-    "hooks_timeout": 0.05
+    "hooks_timeout": 0.5
   },
   "kind": "hooks",
   "result": {
@@ -64,7 +64,7 @@
     }
   },
   "warnings": [
-    "laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.05s"
+    "laya: hook Slow.on_predict_start failed: laya: hook Slow.on_predict_start exceeded 0.5s"
   ],
   "trace": [
     {
