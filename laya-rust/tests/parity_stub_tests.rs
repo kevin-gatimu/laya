@@ -1,4 +1,4 @@
-//! The model-free parity lane: `predict`, `predict_long` and `predict_batch` over the stub session of
+//! The model-free parity lane: `predict`, `predict_long`, `predict_batch`, `decide` and `decide_batch` over the stub session of
 //! `laya::parity_stub`, which is Go's stub (`laya-go/scripts/gen_go_fixtures.py`, `_plan_session`)
 //! ported. Run with `cargo test --features parity-stub --test parity_stub_tests`. The shortlist replay
 //! is `shortlist_end_to_end_tests.rs`, the `min_confidence` one `min_confidence_tests.rs`.
@@ -22,6 +22,7 @@ use common::batch_replay::{check_batch_case, check_batch_error_case};
 use common::golden_data::{CheckpointGoldenData, GoldenCaseInfo, golden_stub_base_dir};
 use common::long_replay::{check_long_case, check_long_error_case};
 use common::predict_replay::{check_predict_case, check_predict_error_case};
+use common::structured_replay::{check_decide_case, check_decide_error_case};
 use common::stub_calls::{numbers, recorded_call, recorded_calls};
 use common::{engines, split_subset};
 use laya::collator::CollatedBatch;
@@ -136,6 +137,8 @@ fn the_stub_goldens_hold_every_case_the_real_replay_does_not_run() {
             ("long", Some("long")),
             ("batch", Some("batch")),
             ("shortlist", Some("shortlist")),
+            ("decide", Some("decide")),
+            ("decide_batch", Some("decide_batch")),
         ] {
             let of_kind = |case: &&GoldenCaseInfo| case.kind.as_deref() == kind;
             assert!(
@@ -154,7 +157,7 @@ fn the_stub_goldens_hold_every_case_the_real_replay_does_not_run() {
         assert!(
             index.iter().all(|case| matches!(
                 case.kind.as_deref(),
-                None | Some("long" | "batch" | "shortlist")
+                None | Some("long" | "batch" | "shortlist" | "decide" | "decide_batch")
             )),
             "{}: a case of a kind no stub replay handles",
             checkpoint.subdir()
@@ -236,4 +239,19 @@ fn replays_every_recorded_stub_plain_case() {
 #[test]
 fn replays_every_recorded_stub_long_case() {
     replay(is_kind("long"), check_long_case, check_long_error_case);
+}
+
+fn is_decide(case: &GoldenCaseInfo) -> bool {
+    is_kind("decide")(case) || is_kind("decide_batch")(case)
+}
+
+/// `decide` and `decide_batch`: the values and details Python's own functions returned over the
+/// stub, the refusals with their texts, and the stub's call log.
+#[test]
+fn replays_every_recorded_stub_decide_case() {
+    replay(
+        is_decide,
+        |engine, where_case, root, _| check_decide_case(engine, where_case, root),
+        check_decide_error_case,
+    );
 }

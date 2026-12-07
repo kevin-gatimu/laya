@@ -10,6 +10,7 @@ ONNX graph supplies the forward pass.
 
 Long cases run the genuine `ONNXAgent.predict_long`, sharing that same verified session. Batch cases
 run the genuine `ONNXAgent.predict_batch` the same way.
+Decide cases run the genuine `ONNXAgent.decide` / `decide_batch` the same way, on the stub only (no real-weights case).
 
 With real weights only the named subset (tests/real_weights_subset.json) is recorded, no error case among
 it. `--stub` records every case instead, over Go's stub session, with the stub's calls under `stub_calls`.
@@ -31,7 +32,7 @@ Usage:
     # Record only some families of cases (repeatable; default: all three):
     python laya-rust/tools/dump_golden.py --checkpoint multilingual --family batch
 
-    # Model-free: every case (plain, shortlist, long, batch; ok and error) through the real agents over Go's
+    # Model-free: every case (plain, shortlist, long, batch, decide; ok and error) through the real agents over Go's
     # stub session (no export, no graph; needs only rl_agent_config.json and the tokenizer), into
     # laya-rust/tests/golden-stub/<checkpoint>:
     python laya-rust/tools/dump_golden.py --checkpoint multilingual --stub
@@ -59,6 +60,10 @@ from golden_cases import (  # noqa: E402
     BUDGET_CASES,
     BUDGET_ERROR_CASES,
     CASES,
+    DECIDE_BATCH_CASES,
+    DECIDE_BATCH_ERROR_CASES,
+    DECIDE_CASES,
+    DECIDE_ERROR_CASES,
     ERROR_CASES,
     LANG_BATCH_CASES,
     LANG_BATCH_ERROR_CASES,
@@ -75,6 +80,7 @@ from repr_cases import build_repr_probe  # noqa: E402
 import hashing_embedder  # noqa: E402
 
 from laya.agent import Agent, _fix_tokenizer_config  # noqa: E402
+from laya.structured import DecisionResult, SchemaError  # noqa: E402
 from laya.common import (  # noqa: E402
     QTYPES,
     build_sequence,
@@ -625,6 +631,60 @@ def record_batch_on(onnx, session: RecordingSession, case: dict, expects_error: 
     return rec
 
 
+def decision_payload(item):
+    """A `decide` result as JSON: the values or raw answers as they are, a DecisionResult as its fields."""
+    if isinstance(item, DecisionResult):
+        return {"values": item.values, "confidence": item.confidence, "probabilities": item.probabilities,
+                "answer_confidence": item.answer_confidence, "answers": item.answers, "usage": item.usage}
+    return item
+
+
+def record_decide_case(agent: Agent, case: dict, expects_error: bool = False, onnx=None) -> dict:
+    """Run the genuine ONNXAgent.decide / decide_batch.
+
+    `onnx`, when given, is the real ONNXAgent of the stub generator; `agent` is then unused. A case with `states`
+    is a batch (`decide_batch`), one with `state` a single decision.
+    """
+    from laya.onnx_agent import ONNXAgent
+
+    if onnx is None:
+        onnx = ONNXAgent.__new__(ONNXAgent)
+        onnx.cfg, onnx.tok, onnx.session = agent.cfg, agent.tok, agent.model.sess
+        onnx.temperature = agent.temperature
+        onnx.temperature_by_options = agent.temperature_by_options
+        onnx.hooks = []
+        onnx.model_id = "golden"
+    with_lang_temperatures(onnx, case)
+    batch = "states" in case
+    options = case.get("options") or {}
+    rec = {"name": case["name"], "kind": "decide_batch" if batch else "decide",
+           "options": options, "details": bool(options.get("return_details"))}
+    rec["states" if batch else "state"] = case["states" if batch else "state"]
+    for key in ("schema", "questions"):
+        if key in case:
+            rec[key] = case[key]
+
+    def run():
+        kwargs = dict(options, questions=case.get("questions"))
+        if batch:
+            return onnx.decide_batch(case["states"], case.get("schema"), **kwargs)
+        return onnx.decide(case["state"], case.get("schema"), **kwargs)
+
+    if expects_error:
+        expected = {"TypeError": TypeError, "ValueError": ValueError, "SchemaError": SchemaError}[case["error_type"]]
+        try:
+            run()
+        except expected as e:
+            if type(e).__name__ != case["error_type"]:
+                raise
+            rec.update(error_type=case["error_type"], error_message=str(e))
+            return rec
+        raise SystemExit("decide case %r was expected to raise %s but did not" % (case["name"], case["error_type"]))
+    result = run()
+    rec["result"] = [decision_payload(r) for r in result] if batch else decision_payload(result)
+    return rec
+
+
 def dump(obj, path: str):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2, sort_keys=False)
@@ -657,8 +717,9 @@ def drop_unrecorded_cases(out_dir: str, families) -> None:
 class Recorders:
     """How each kind of case is recorded: with real weights, or on the stub (which also logs its calls)."""
 
-    def __init__(self, plain, error, shortlist, long, batch):
+    def __init__(self, plain, error, shortlist, long, batch, decide=None):
         self.plain, self.error, self.shortlist, self.long, self.batch = plain, error, shortlist, long, batch
+        self.decide = decide
 
 
 def record_index(out_dir: str, families, recorders: Recorders, keep) -> list:
@@ -711,6 +772,20 @@ def record_index(out_dir: str, families, recorders: Recorders, keep) -> list:
     of_kind(LANG_BATCH_CASES, "batch", False, recorders.batch)
     of_kind(LANG_BATCH_ERROR_CASES, "batch", True, recorders.batch)
     of_kind(LANG_LONG_CASES, "long", False, recorders.long)
+
+    # Structured decisions, appended last for the same reason. Stub-only: no decide case is in the real-weights
+    # subset, so `keep` refuses them there. Like every case that is neither a success batch nor a success long
+    # one they are `standard`, and the index `kind` is the recorded one, `decide` or `decide_batch`.
+    def decisions(cases, expects_error):
+        for case in cases if "standard" in families else ():
+            if keep(case, "standard", expects_error):
+                write(case, recorders.decide(case, expects_error), expects_error,
+                      "decide_batch" if "states" in case else "decide")
+
+    decisions(DECIDE_CASES, False)
+    decisions(DECIDE_ERROR_CASES, True)
+    decisions(DECIDE_BATCH_CASES, False)
+    decisions(DECIDE_BATCH_ERROR_CASES, True)
     return index
 
 
@@ -797,6 +872,7 @@ def run_checkpoint(onnx_dir: str, out_dir: str, families=None) -> int:
         shortlist=lambda case: record_shortlist_case(agent, case),
         long=lambda case, expects_error: record_long_case(agent, case, expects_error),
         batch=lambda case, expects_error: record_batch_case(agent, case, expects_error),
+        decide=lambda case, expects_error: record_decide_case(agent, case, expects_error),
     )
     index = record_index(out_dir, families, recorders, keep)
     dump(index, os.path.join(out_dir, "index.json"))
@@ -910,11 +986,12 @@ def stub_recorders(agent, onnx, session, log) -> Recorders:
         shortlist=logged(lambda case: record_shortlist_case(agent, case)),
         long=logged(lambda case, expects_error: record_long_case(agent, case, expects_error)),
         batch=lambda case, expects_error: record_batch_on(onnx, session, case, expects_error, log),
+        decide=logged(lambda case, expects_error: record_decide_case(None, case, expects_error, onnx=onnx)),
     )
 
 
 def run_stub_checkpoint(checkpoint_dir: str, out_dir: str) -> int:
-    """Record every case (plain, shortlist, long and batch; ok and error) on the stub. Needs only
+    """Record every case (plain, shortlist, long, batch and decide; ok and error) on the stub. Needs only
     rl_agent_config.json and the tokenizer."""
     checkpoint_dir = os.path.abspath(checkpoint_dir)
     out_dir = os.path.abspath(out_dir)

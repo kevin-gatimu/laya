@@ -2,7 +2,7 @@
   "generator": "tools/dump_golden.py --stub",
   "stub": "laya-go/scripts/gen_go_fixtures.py _plan_session",
   "onnx_dir": "english",
-  "laya_version": "0.5.7",
+  "laya_version": "0.5.12",
   "transformers_version": "5.17.0",
   "config": {
     "encoder": "answerdotai/ModernBERT-large",

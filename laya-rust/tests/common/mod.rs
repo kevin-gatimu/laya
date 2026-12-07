@@ -12,6 +12,7 @@ pub mod result_compare;
 pub mod routing_golden;
 pub mod shortlist_replay;
 pub mod split_subset;
+pub mod structured_replay;
 #[cfg(feature = "parity-stub")]
 pub mod stub_calls;
 pub mod stub_tokenizer;

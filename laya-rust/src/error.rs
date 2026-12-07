@@ -130,6 +130,12 @@ pub enum LayaError {
     /// bucket. The text is Python's, with `%r` rendered as Python's `repr`.
     #[error("{0}")]
     InvalidMinConfidence(String),
+
+    /// A JSON schema cannot be expressed as Laya questions: Python's `SchemaError` (a
+    /// `ValueError`) from `laya/structured.py`. The text is Python's and names the path, with
+    /// `%r` and `type(x).__name__` rendered as Python renders them.
+    #[error("{0}")]
+    SchemaError(String),
 }
 
 #[cfg(test)]

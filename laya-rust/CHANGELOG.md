@@ -12,6 +12,21 @@ regenerated from laya (Python) 0.4.14 for the supported paths (see the known gap
 ### Added
 
 - Cargo features `download-binaries` (on by default) and `load-dynamic`. `download-binaries` forwards `ort`'s `download-binaries`, `tls-native` and `copy-dylibs`, so a default build still fetches a prebuilt ONNX Runtime. `load-dynamic` forwards `ort`'s `load-dynamic`: `--no-default-features --features load-dynamic` skips that download and loads the shared library from `ORT_DYLIB_PATH` (offline builds, and Windows-GNU, which has no prebuilt binary). The existing `download` feature stays on by default.
+- Structured decisions, ported from `laya/structured.py` (laya 0.5.12): `LayaEngine` and
+  `LayaRouter` get `decide` (schema, returns the values), `decide_questions` (returns the raw
+  answers), `decide_detailed` (exactly one of schema or questions, returns a `DecisionResult`) and
+  the batch forms `decide_batch`, `decide_batch_questions`, `decide_batch_detailed`. A schema is a
+  JSON `serde_json::Value`, planned into questions (`questions_from_json_schema`), and the answers
+  are projected back (`answers_to_json`) into `DecisionResult` (`values` (the raw answers in
+  questions mode), `confidence`, `probabilities`, `answers`, `usage`, `routing`,
+  `answer_confidence`), with Python's checks in Python's order, the `min_confidence` gate, and
+  `MAX_PROPERTIES`, `MAX_OPTIONS` and `MAX_SCORE_LEVELS`. Choice labels use the value's JSON
+  spelling (`true`, `false`, `null`). The router's `decide_batch` copies `model`, `task`,
+  `lang_guess`, `lang`, `max_len` and `head_max_len` onto every request. The pydantic helpers are
+  Python-only. API note: `LayaError` has a new variant, `SchemaError` (Python's `SchemaError`, a
+  `ValueError`), so an exhaustive `match` on it must add an arm.
+  `questions_from_json_schema_text` and `answers_to_json_text` take the schema as JSON text and keep
+  integers wider than 64 bits exact, as Python does.
 - Per-language temperatures and per-call overrides, ported from `laya/common.py`
   `resolve_lang_temperatures` and `ONNXAgent`: `LayaOptions::lang_temperatures` (a table of
   `LangTemperature` entries, resolved with Python's key normalisation `lang.split('-')[0].lower()`,

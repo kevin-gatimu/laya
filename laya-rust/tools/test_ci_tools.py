@@ -340,6 +340,10 @@ class FamilyFilterTests(unittest.TestCase):
         self.assertTrue({e["name"] for e in full if e["expects_error"]} <= standard)
         self.assertTrue({e["name"] for e in full if "kind" not in e} <= standard)
         self.assertTrue(any(e.get("kind") in ("batch", "long") for e in parts["standard"]))
+        # A decide case is stub-only and `standard`, in either kind.
+        self.assertTrue({"decide", "decide_batch"} <= {e.get("kind") for e in parts["standard"]})
+        for family in ("batch", "long"):
+            self.assertFalse({"decide", "decide_batch"} & {e.get("kind") for e in parts[family]})
         # Entries keep the order of the full recording.
         order = [e["name"] for e in full]
         for entries in parts.values():
@@ -492,7 +496,7 @@ class StubTests(unittest.TestCase):
         seen = []
 
         def plain(name):
-            def record(agent, case, *args):
+            def record(agent, case, *args, **kwargs):
                 seen.append((name, case["name"], args))
                 return {"name": case["name"]}
 
@@ -513,7 +517,8 @@ class StubTests(unittest.TestCase):
             stack.enter_context(patch.object(dump, "build_stub_agent", return_value=onnx))
             stack.enter_context(patch.object(dump, "build_stub_plain_agent", return_value="agent"))
             for fn, name in (("record_case", "plain"), ("record_error_case", "error"),
-                             ("record_shortlist_case", "shortlist"), ("record_long_case", "long")):
+                             ("record_shortlist_case", "shortlist"), ("record_long_case", "long"),
+                             ("record_decide_case", "decide")):
                 stack.enter_context(patch.object(dump, fn, side_effect=plain(name)))
             stack.enter_context(patch.object(dump, "record_batch_on", side_effect=batch))
             dump.run_stub_checkpoint(str(self.tmp_dir), str(out))
@@ -523,13 +528,16 @@ class StubTests(unittest.TestCase):
         every = (dump.CASES + dump.ERROR_CASES + dump.SHORTLIST_E2E_CASES + dump.LONG_CASES + dump.LONG_ERROR_CASES
                  + dump.BATCH_CASES + dump.BATCH_ERROR_CASES + dump.MIN_CONFIDENCE_CASES
                  + dump.MIN_CONFIDENCE_ERROR_CASES + dump.LANG_CASES + dump.BUDGET_CASES + dump.BUDGET_ERROR_CASES
-                 + dump.LANG_BATCH_CASES + dump.LANG_BATCH_ERROR_CASES + dump.LANG_LONG_CASES)
+                 + dump.LANG_BATCH_CASES + dump.LANG_BATCH_ERROR_CASES + dump.LANG_LONG_CASES
+                 + dump.DECIDE_CASES + dump.DECIDE_ERROR_CASES + dump.DECIDE_BATCH_CASES
+                 + dump.DECIDE_BATCH_ERROR_CASES)
         self.assertEqual(sorted(c["name"] for c in every), sorted(e["name"] for e in index))
         self.assertEqual(len(every), len(seen))
         errors = dump.ERROR_CASES + dump.BATCH_ERROR_CASES + dump.LONG_ERROR_CASES + dump.LANG_BATCH_ERROR_CASES + \
-            dump.MIN_CONFIDENCE_ERROR_CASES + dump.BUDGET_ERROR_CASES
+            dump.MIN_CONFIDENCE_ERROR_CASES + dump.BUDGET_ERROR_CASES + dump.DECIDE_ERROR_CASES +             dump.DECIDE_BATCH_ERROR_CASES
         self.assertEqual(len(errors), sum(e["expects_error"] for e in index))
-        self.assertEqual({None, "long", "batch", "shortlist"}, {e.get("kind") for e in index})
+        self.assertEqual({None, "long", "batch", "shortlist", "decide", "decide_batch"},
+                         {e.get("kind") for e in index})
         kinds = {case: name for name, case, _ in seen}
         self.assertEqual("shortlist", kinds["shortlist_many_options"])
         recorded = {c["name"]: json.loads((out / c["file"]).read_text(encoding="utf-8")) for c in index}
