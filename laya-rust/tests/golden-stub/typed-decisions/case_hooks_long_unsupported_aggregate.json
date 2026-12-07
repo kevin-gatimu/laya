@@ -1,0 +1,44 @@
+{
+  "name": "hooks_long_unsupported_aggregate",
+  "path": "predict_long",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "state": "Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+  "options": {
+    "aggregate": "max"
+  },
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "kind": "hooks",
+  "error_type": "ValueError",
+  "error_message": "predict_long: only aggregate='auto' is supported",
+  "context_message": null,
+  "warnings": [],
+  "trace": [],
+  "stub_calls": []
+}

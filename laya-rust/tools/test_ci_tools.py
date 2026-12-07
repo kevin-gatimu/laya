@@ -502,6 +502,10 @@ class StubTests(unittest.TestCase):
             seen.append(("batch", case["name"], (expects_error,)))
             return {"name": case["name"], "stub_calls": []}
 
+        def hooks(onnx, case, log=None):
+            seen.append(("hooks", case["name"], ()))
+            return {"name": case["name"], "stub_calls": []}
+
         tok = types.SimpleNamespace(pad_token_id=0, cls_token_id=1, sep_token_id=2, mask_token_id=3,
                                     unk_token_id=4, mask_token="m")
         onnx = types.SimpleNamespace(cfg={}, tok=tok, temperature=[1.0], temperature_by_options={},
@@ -516,6 +520,7 @@ class StubTests(unittest.TestCase):
                              ("record_shortlist_case", "shortlist"), ("record_long_case", "long")):
                 stack.enter_context(patch.object(dump, fn, side_effect=plain(name)))
             stack.enter_context(patch.object(dump, "record_batch_on", side_effect=batch))
+            stack.enter_context(patch.object(dump, "record_hooks_case", side_effect=hooks))
             dump.run_stub_checkpoint(str(self.tmp_dir), str(out))
         self.assertFalse((out / "case_stale.json").exists())
         index = json.loads((out / "index.json").read_text(encoding="utf-8"))
@@ -523,13 +528,14 @@ class StubTests(unittest.TestCase):
         every = (dump.CASES + dump.ERROR_CASES + dump.SHORTLIST_E2E_CASES + dump.LONG_CASES + dump.LONG_ERROR_CASES
                  + dump.BATCH_CASES + dump.BATCH_ERROR_CASES + dump.MIN_CONFIDENCE_CASES
                  + dump.MIN_CONFIDENCE_ERROR_CASES + dump.LANG_CASES + dump.BUDGET_CASES + dump.BUDGET_ERROR_CASES
-                 + dump.LANG_BATCH_CASES + dump.LANG_BATCH_ERROR_CASES + dump.LANG_LONG_CASES)
+                 + dump.LANG_BATCH_CASES + dump.LANG_BATCH_ERROR_CASES + dump.LANG_LONG_CASES
+                 + dump.HOOK_CASES)
         self.assertEqual(sorted(c["name"] for c in every), sorted(e["name"] for e in index))
         self.assertEqual(len(every), len(seen))
         errors = dump.ERROR_CASES + dump.BATCH_ERROR_CASES + dump.LONG_ERROR_CASES + dump.LANG_BATCH_ERROR_CASES + \
             dump.MIN_CONFIDENCE_ERROR_CASES + dump.BUDGET_ERROR_CASES
         self.assertEqual(len(errors), sum(e["expects_error"] for e in index))
-        self.assertEqual({None, "long", "batch", "shortlist"}, {e.get("kind") for e in index})
+        self.assertEqual({None, "long", "batch", "shortlist", "hooks"}, {e.get("kind") for e in index})
         kinds = {case: name for name, case, _ in seen}
         self.assertEqual("shortlist", kinds["shortlist_many_options"])
         recorded = {c["name"]: json.loads((out / c["file"]).read_text(encoding="utf-8")) for c in index}

@@ -1,0 +1,109 @@
+{
+  "name": "hooks_error_hook_failure_chains",
+  "path": "predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "states": [
+    null
+  ],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Bad",
+      "events": {
+        "on_predict_end": [],
+        "on_error": [
+          {
+            "op": "fail",
+            "message": "error boom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "kind": "hooks",
+  "error_type": "TypeError",
+  "error_message": "state must not be None; pass a string, dict, or list",
+  "context_message": "error boom",
+  "warnings": [],
+  "trace": [
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "Bad",
+      "event": "on_error",
+      "n_states": 1,
+      "results": null,
+      "error": "state must not be None; pass a string, dict, or list",
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "Bad",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": null,
+      "error": "state must not be None; pass a string, dict, or list",
+      "usage": null,
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": null,
+      "error": "state must not be None; pass a string, dict, or list",
+      "usage": null,
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    }
+  ],
+  "stub_calls": []
+}

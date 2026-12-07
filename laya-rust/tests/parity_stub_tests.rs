@@ -20,6 +20,7 @@ mod common;
 
 use common::batch_replay::{check_batch_case, check_batch_error_case};
 use common::golden_data::{CheckpointGoldenData, GoldenCaseInfo, golden_stub_base_dir};
+use common::hooks_replay;
 use common::long_replay::{check_long_case, check_long_error_case};
 use common::predict_replay::{check_predict_case, check_predict_error_case};
 use common::stub_calls::{numbers, recorded_call, recorded_calls};
@@ -136,6 +137,7 @@ fn the_stub_goldens_hold_every_case_the_real_replay_does_not_run() {
             ("long", Some("long")),
             ("batch", Some("batch")),
             ("shortlist", Some("shortlist")),
+            ("hooks", Some("hooks")),
         ] {
             let of_kind = |case: &&GoldenCaseInfo| case.kind.as_deref() == kind;
             assert!(
@@ -154,7 +156,7 @@ fn the_stub_goldens_hold_every_case_the_real_replay_does_not_run() {
         assert!(
             index.iter().all(|case| matches!(
                 case.kind.as_deref(),
-                None | Some("long" | "batch" | "shortlist")
+                None | Some("long" | "batch" | "shortlist" | "hooks")
             )),
             "{}: a case of a kind no stub replay handles",
             checkpoint.subdir()
@@ -236,4 +238,12 @@ fn replays_every_recorded_stub_plain_case() {
 #[test]
 fn replays_every_recorded_stub_long_case() {
     replay(is_kind("long"), check_long_case, check_long_error_case);
+}
+
+/// The hook cases of `tools/hook_cases.py`: the trace of events the hooks saw, the result or the error
+/// as Python's own hooks gave it, the warnings and the stub's call log. The ones that install
+/// process-wide default hooks are `hooks_stub_tests.rs`'s, which owns its process.
+#[test]
+fn replays_every_recorded_stub_hooks_case() {
+    hooks_replay::replay_all(false);
 }

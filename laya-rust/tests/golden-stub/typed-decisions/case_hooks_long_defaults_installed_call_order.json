@@ -1,0 +1,184 @@
+{
+  "name": "hooks_long_defaults_installed_call_order",
+  "path": "predict_long",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "state": "Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [
+    {
+      "id": "D",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": []
+      }
+    }
+  ],
+  "installed": [
+    {
+      "id": "I",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [
+      {
+        "id": "C",
+        "events": {
+          "on_predict_start": [],
+          "on_predict_end": []
+        }
+      }
+    ],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "kind": "hooks",
+  "result": {
+    "model": "laya-rl-agent-onnx",
+    "input_tokens": 680,
+    "output_tokens": 0,
+    "windows": 1,
+    "ids": [
+      "urgent"
+    ],
+    "noul": {
+      "urgent": 0.8759
+    },
+    "window": {
+      "urgent": null
+    },
+    "abstention": {
+      "urgent": null
+    }
+  },
+  "warnings": [],
+  "trace": [
+    {
+      "hook": "D",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "I",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "C",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "D",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 680,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ]
+    },
+    {
+      "hook": "I",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 680,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ]
+    },
+    {
+      "hook": "C",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 680,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ]
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 1,
+      "length": 680,
+      "markers": 2,
+      "id_sums": [
+        4506464
+      ],
+      "tokens": [
+        680
+      ],
+      "marker_sums": [
+        36
+      ],
+      "qtypes": [
+        2
+      ]
+    }
+  ]
+}

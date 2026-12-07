@@ -1,0 +1,202 @@
+{
+  "name": "hooks_skip_batch_wrong_count_warns",
+  "path": "predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "states": [
+    "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+    "The app crashes whenever I open the settings page.",
+    "Please reset my password."
+  ],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [],
+  "call": {
+    "hooks": [
+      {
+        "id": "Cache",
+        "events": {
+          "on_predict_start": [
+            {
+              "op": "skip",
+              "results": [
+                {
+                  "model": "cached",
+                  "input_tokens": 7,
+                  "output_tokens": 0,
+                  "answers": {
+                    "urgent": 0.9
+                  }
+                },
+                {
+                  "model": "cached",
+                  "input_tokens": 7,
+                  "output_tokens": 0,
+                  "answers": {
+                    "urgent": 0.9
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "W",
+        "events": {
+          "on_predict_start": [],
+          "on_predict_end": [],
+          "on_error": []
+        }
+      }
+    ],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": false,
+    "hooks_timeout": null
+  },
+  "kind": "hooks",
+  "results": [
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 79,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent"
+      ],
+      "noul": {
+        "urgent": 0.9797
+      },
+      "window": {
+        "urgent": null
+      },
+      "abstention": {
+        "urgent": null
+      }
+    },
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 43,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent"
+      ],
+      "noul": {
+        "urgent": 0.0003
+      },
+      "window": {
+        "urgent": null
+      },
+      "abstention": {
+        "urgent": null
+      }
+    },
+    {
+      "model": "laya-rl-agent-onnx",
+      "input_tokens": 38,
+      "output_tokens": 0,
+      "windows": null,
+      "ids": [
+        "urgent"
+      ],
+      "noul": {
+        "urgent": 0.0003
+      },
+      "window": {
+        "urgent": null
+      },
+      "abstention": {
+        "urgent": null
+      }
+    }
+  ],
+  "warnings": [
+    "laya: hook Cache.on_predict_start failed: ctx.skip() takes one result for the whole call or one per state in ctx.states (3); got 2"
+  ],
+  "trace": [
+    {
+      "hook": "Cache",
+      "event": "on_predict_start",
+      "n_states": 3,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 3,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 3,
+      "results": 3,
+      "error": null,
+      "usage": {
+        "input_tokens": 160,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 3,
+      "length": 79,
+      "markers": 2,
+      "id_sums": [
+        4335275,
+        1807012,
+        1748027
+      ],
+      "tokens": [
+        79,
+        43,
+        38
+      ],
+      "marker_sums": [
+        36,
+        36,
+        36
+      ],
+      "qtypes": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

@@ -117,6 +117,32 @@ pub fn load_split(checkpoint: LayaCheckpoint) -> Option<LayaEngine> {
 /// the CI guard rejects a stub run that found no checkpoint files.
 #[cfg(feature = "parity-stub")]
 pub fn load_stub(checkpoint: LayaCheckpoint) -> Option<LayaEngine> {
+    load_stub_with_hooks(checkpoint, laya::hooks::HookSettings::default())
+}
+
+/// [`load_stub`] with the hooks and hook policy of `hooks` installed at construction.
+#[cfg(feature = "parity-stub")]
+pub fn load_stub_with_hooks(
+    checkpoint: LayaCheckpoint,
+    hooks: laya::hooks::HookSettings,
+) -> Option<LayaEngine> {
+    load_stub_with_hooks_result(checkpoint, hooks).map(|built| {
+        built.unwrap_or_else(|e| {
+            panic!(
+                "failed to load the stub engine for '{}': {e}",
+                checkpoint.subdir()
+            )
+        })
+    })
+}
+
+/// [`load_stub_with_hooks`], returning the engine's own error instead of panicking on it, for the
+/// tests that expect the build to be refused.
+#[cfg(feature = "parity-stub")]
+pub fn load_stub_with_hooks_result(
+    checkpoint: LayaCheckpoint,
+    hooks: laya::hooks::HookSettings,
+) -> Option<laya::Result<LayaEngine>> {
     if !test_artifacts::has_tokenizer(checkpoint) {
         eprintln!(
             "skip: no rl_agent_config.json + tokenizer for '{}'; set LAYA_ONNX_ROOT to the parent of all checkpoints, or LAYA_ONNX_DIR for multilingual",
@@ -130,20 +156,12 @@ pub fn load_stub(checkpoint: LayaCheckpoint) -> Option<LayaEngine> {
             checkpoint.subdir()
         )
     });
-    Some(
-        LayaEngine::with_parity_stub(LayaOptions {
-            model_directory: Some(dir.clone()),
-            // The table the stub goldens were recorded with, as `options_for` does for the real ones.
-            lang_temperatures: CheckpointGoldenData::for_stub_checkpoint(checkpoint.subdir())
-                .lang_table(),
-            ..Default::default()
-        })
-        .unwrap_or_else(|e| {
-            panic!(
-                "failed to load the stub engine for '{}' at {}: {e}",
-                checkpoint.subdir(),
-                dir.display()
-            )
-        }),
-    )
+    Some(LayaEngine::with_parity_stub(LayaOptions {
+        model_directory: Some(dir),
+        // The table the stub goldens were recorded with, as `options_for` does for the real ones.
+        lang_temperatures: CheckpointGoldenData::for_stub_checkpoint(checkpoint.subdir())
+            .lang_table(),
+        hooks,
+        ..Default::default()
+    }))
 }

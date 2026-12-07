@@ -6,6 +6,8 @@ pub mod batch_replay;
 pub mod engines;
 pub mod golden_data;
 pub mod hashing_embedder;
+#[cfg(feature = "parity-stub")]
+pub mod hooks_replay;
 pub mod long_replay;
 pub mod predict_replay;
 pub mod result_compare;

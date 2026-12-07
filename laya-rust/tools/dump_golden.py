@@ -10,6 +10,7 @@ ONNX graph supplies the forward pass.
 
 Long cases run the genuine `ONNXAgent.predict_long`, sharing that same verified session. Batch cases
 run the genuine `ONNXAgent.predict_batch` the same way.
+Hook cases (tools/hook_cases.py) run the genuine hook dispatch of `ONNXAgent` the same way, on the stub only.
 
 With real weights only the named subset (tests/real_weights_subset.json) is recorded, no error case among
 it. `--stub` records every case instead, over Go's stub session, with the stub's calls under `stub_calls`.
@@ -70,6 +71,7 @@ from golden_cases import (  # noqa: E402
     MIN_CONFIDENCE_ERROR_CASES,
     SHORTLIST_E2E_CASES,
 )
+from hook_cases import HOOK_CASES, record_hooks_case  # noqa: E402
 from repr_cases import build_repr_probe  # noqa: E402
 
 import hashing_embedder  # noqa: E402
@@ -657,8 +659,9 @@ def drop_unrecorded_cases(out_dir: str, families) -> None:
 class Recorders:
     """How each kind of case is recorded: with real weights, or on the stub (which also logs its calls)."""
 
-    def __init__(self, plain, error, shortlist, long, batch):
+    def __init__(self, plain, error, shortlist, long, batch, hooks=None):
         self.plain, self.error, self.shortlist, self.long, self.batch = plain, error, shortlist, long, batch
+        self.hooks = hooks
 
 
 def record_index(out_dir: str, families, recorders: Recorders, keep) -> list:
@@ -711,6 +714,13 @@ def record_index(out_dir: str, families, recorders: Recorders, keep) -> list:
     of_kind(LANG_BATCH_CASES, "batch", False, recorders.batch)
     of_kind(LANG_BATCH_ERROR_CASES, "batch", True, recorders.batch)
     of_kind(LANG_LONG_CASES, "long", False, recorders.long)
+
+    # Hook cases, appended last for the same reason. Stub-only: none is in the real-weights subset, so `keep`
+    # refuses them there. Whether one is an error case is what the recording says, not what the case declares.
+    for case in HOOK_CASES if "standard" in families and recorders.hooks else ():
+        if keep(case, "standard", False):
+            rec = recorders.hooks(case)
+            write(case, rec, "error_type" in rec, "hooks")
     return index
 
 
@@ -910,11 +920,12 @@ def stub_recorders(agent, onnx, session, log) -> Recorders:
         shortlist=logged(lambda case: record_shortlist_case(agent, case)),
         long=logged(lambda case, expects_error: record_long_case(agent, case, expects_error)),
         batch=lambda case, expects_error: record_batch_on(onnx, session, case, expects_error, log),
+        hooks=lambda case: record_hooks_case(onnx, case, log),
     )
 
 
 def run_stub_checkpoint(checkpoint_dir: str, out_dir: str) -> int:
-    """Record every case (plain, shortlist, long and batch; ok and error) on the stub. Needs only
+    """Record every case (plain, shortlist, long, batch and hooks; ok and error) on the stub. Needs only
     rl_agent_config.json and the tokenizer."""
     checkpoint_dir = os.path.abspath(checkpoint_dir)
     out_dir = os.path.abspath(out_dir)
