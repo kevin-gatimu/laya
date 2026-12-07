@@ -1,0 +1,174 @@
+{
+  "name": "router_long_end_replaces_the_result",
+  "path": "router.predict_long",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "state": "Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Normal account activity. Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+  "model": "english",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Swap",
+      "events": {
+        "on_predict_end": [
+          {
+            "op": "replace_results",
+            "results": [
+              {
+                "model": "swapped",
+                "input_tokens": 7,
+                "output_tokens": 0,
+                "answers": {
+                  "urgent": 0.9
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [
+      "english"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "result": {
+    "model": "swapped",
+    "input_tokens": 7,
+    "output_tokens": 0,
+    "windows": null,
+    "ids": [
+      "urgent"
+    ],
+    "noul": {
+      "urgent": 0.9
+    },
+    "window": {
+      "urgent": null
+    },
+    "abstention": {
+      "urgent": null
+    },
+    "routing": null
+  },
+  "warnings": [],
+  "loaded": [
+    "english"
+  ],
+  "trace": [
+    {
+      "hook": "W",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "Swap",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 679,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 679,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 1,
+      "length": 679,
+      "markers": 2,
+      "id_sums": [
+        43913525
+      ],
+      "tokens": [
+        679
+      ],
+      "marker_sums": [
+        36
+      ],
+      "qtypes": [
+        2
+      ]
+    }
+  ]
+}

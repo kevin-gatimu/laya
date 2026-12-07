@@ -1,0 +1,54 @@
+{
+  "name": "router_load_resident_fires_nothing",
+  "path": "router.load",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "checkpoint": "english",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "RW",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": [],
+        "on_route": [],
+        "on_load": [],
+        "on_evict": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [
+      "english"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "warnings": [],
+  "loaded": [
+    "english"
+  ],
+  "trace": [],
+  "stub_calls": []
+}

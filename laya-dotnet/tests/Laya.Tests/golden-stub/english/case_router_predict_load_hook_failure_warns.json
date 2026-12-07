@@ -1,0 +1,116 @@
+{
+  "name": "router_predict_load_hook_failure_warns",
+  "path": "router.predict",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+  "model": "english",
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Bad",
+      "events": {
+        "on_load": [
+          {
+            "op": "fail",
+            "message": "load boom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": false,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "error_type": "RuntimeError",
+  "error_message": "load boom",
+  "context_message": null,
+  "warnings": [],
+  "loaded": [
+    "english"
+  ],
+  "trace": [
+    {
+      "hook": "Bad",
+      "event": "on_load",
+      "n_states": 0,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": null,
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_error",
+      "n_states": 1,
+      "results": null,
+      "error": "load boom",
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "W",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": null,
+      "error": "load boom",
+      "usage": null,
+      "elapsed": true,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    }
+  ],
+  "stub_calls": []
+}

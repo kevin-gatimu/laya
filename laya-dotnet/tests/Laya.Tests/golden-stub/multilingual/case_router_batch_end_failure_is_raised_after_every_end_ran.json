@@ -1,0 +1,266 @@
+{
+  "name": "router_batch_end_failure_is_raised_after_every_end_ran",
+  "path": "router.predict_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "requests": [
+    {
+      "state": "Subject: Double charged on invoice 88213\n\nHi, I was billed twice this month for the Pro plan and the second charge has not been refunded. If it is not fixed today I am cancelling the account.",
+      "model": "english"
+    },
+    {
+      "state": "The app crashes whenever I open the settings page.",
+      "model": "multilingual"
+    },
+    {
+      "state": "Please reset my password.",
+      "model": "english"
+    }
+  ],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "Bad",
+      "events": {
+        "on_predict_end": [
+          {
+            "op": "fail",
+            "message": "end boom 1",
+            "on_call": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "RW",
+      "events": {
+        "on_predict_start": [],
+        "on_predict_end": [],
+        "on_error": [],
+        "on_route": [],
+        "on_load": [],
+        "on_evict": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": null
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [
+      "english",
+      "multilingual"
+    ],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "error_type": "RuntimeError",
+  "error_message": "end boom 1",
+  "context_message": null,
+  "warnings": [],
+  "loaded": [
+    "multilingual",
+    "english"
+  ],
+  "trace": [
+    {
+      "hook": "RW",
+      "event": "on_route",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 0,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": null
+    },
+    {
+      "hook": "RW",
+      "event": "on_route",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 1,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'"
+      },
+      "model": null
+    },
+    {
+      "hook": "RW",
+      "event": "on_route",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 2,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": null
+    },
+    {
+      "hook": "RW",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 3,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "RW",
+      "event": "on_predict_start",
+      "n_states": 1,
+      "results": null,
+      "error": null,
+      "usage": null,
+      "elapsed": false,
+      "run": 4,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": null,
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "Bad",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 38,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 4,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "Bad",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 79,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 3,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    },
+    {
+      "hook": "RW",
+      "event": "on_predict_end",
+      "n_states": 1,
+      "results": 1,
+      "error": null,
+      "usage": {
+        "input_tokens": 79,
+        "output_tokens": 0
+      },
+      "elapsed": true,
+      "run": 3,
+      "max_len": null,
+      "head_max_len": null,
+      "abstention": [
+        null
+      ],
+      "decision": {
+        "model": "english",
+        "reason": "explicit model='english'"
+      },
+      "model": "english"
+    }
+  ],
+  "stub_calls": [
+    {
+      "rows": 2,
+      "length": 79,
+      "markers": 2,
+      "id_sums": [
+        4335275,
+        1748027
+      ],
+      "tokens": [
+        79,
+        38
+      ],
+      "marker_sums": [
+        36,
+        36
+      ],
+      "qtypes": [
+        2,
+        2
+      ]
+    }
+  ]
+}

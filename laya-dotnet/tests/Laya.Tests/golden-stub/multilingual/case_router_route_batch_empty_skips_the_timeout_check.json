@@ -1,0 +1,46 @@
+{
+  "name": "router_route_batch_empty_skips_the_timeout_check",
+  "path": "router.route_batch",
+  "questions": {
+    "urgent": {
+      "type": "noul",
+      "instructions": "The customer needs an answer today."
+    }
+  },
+  "requests": [],
+  "options": {},
+  "engine": {
+    "hooks_raise": true,
+    "hooks_concurrent": true,
+    "hooks_timeout": null
+  },
+  "defaults": [],
+  "installed": [
+    {
+      "id": "R",
+      "events": {
+        "on_route": []
+      }
+    }
+  ],
+  "call": {
+    "hooks": [],
+    "on_predict_start": [],
+    "on_predict_end": [],
+    "hooks_raise": null,
+    "hooks_timeout": 0.0
+  },
+  "router": {
+    "max_loaded": 2,
+    "default": "multilingual",
+    "resident": [],
+    "build_errors": {}
+  },
+  "agent_installed": [],
+  "kind": "hooks",
+  "decisions": [],
+  "warnings": [],
+  "loaded": [],
+  "trace": [],
+  "stub_calls": []
+}
