@@ -1,0 +1,88 @@
+name: Golden regen
+
+# Fork only (kevin-gatimu/laya), never upstream. This orphan branch holds nothing but this workflow and
+# its two scripts, so a push here starts no other lane and it shares no history with main.
+# To run: list the branches in targets.txt and push. Each branch, SDK and checkpoint is one job.
+# (workflow_dispatch needs the file on the default branch, and the fork's main mirrors upstream.)
+
+on:
+  push:
+    branches: [chain/golden-regen]
+
+permissions:
+  contents: read
+
+env:
+  USE_TF: "0"
+  USE_TORCH: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  PYTHONUTF8: "1"
+
+jobs:
+  plan:
+    if: github.repository == 'kevin-gatimu/laya'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cells: ${{ steps.plan.outputs.cells }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        run: python3 plan.py targets.txt "https://github.com/$GITHUB_REPOSITORY" plan.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan
+          path: plan.json
+
+  regen:
+    needs: plan
+    name: ${{ matrix.cell.branch }} ${{ matrix.cell.sdk }} ${{ matrix.cell.unit }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # The fork has no HF_TOKEN and anonymous downloads are rate-limited, so do not start them all at once.
+      max-parallel: 8
+      matrix:
+        cell: ${{ fromJSON(needs.plan.outputs.cells) }}
+    env:
+      SDK: ${{ matrix.cell.sdk }}
+      REGEN_ARGS: ${{ matrix.cell.args }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ci
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.cell.sha }}
+          path: repo
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install "torch==2.14.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r "repo/laya-$SDK/tools/requirements-regen.txt"
+      - name: Regenerate the goldens
+        working-directory: repo
+        shell: bash
+        run: |
+          set -o pipefail
+          read -ra args <<< "$REGEN_ARGS"
+          for pause in 60 180 0; do
+            python "laya-$SDK/tools/regen_golden.py" "${args[@]}" --artifacts-root "$RUNNER_TEMP/art" 2>&1 | tee "$RUNNER_TEMP/regen.log" && exit 0
+            # Retry download trouble only; a real failure in the tool fails at once.
+            grep -qE '429|50[0-9] Server Error|ConnectionError|ConnectTimeout|ReadTimeout|LocalEntryNotFound' "$RUNNER_TEMP/regen.log" || exit 1
+            [ "$pause" = 0 ] || { echo "::warning::download trouble, retrying in $pause s"; sleep "$pause"; }
+          done
+          exit 1
+      - name: Split real drift from float noise
+        run: python ci/classify.py repo "$RUNNER_TEMP/out" "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.cell.artifact }}
+          path: ${{ runner.temp }}/out
