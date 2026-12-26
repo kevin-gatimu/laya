@@ -277,4 +277,11 @@ public sealed class LayaOptions
         LayaCheckpoint.TypedDecisions => "typed-decisions",
         _ => throw new ArgumentOutOfRangeException(nameof(c), c, null),
     };
+
+    /// <summary>
+    /// Run on this engine's ONNX sessions instead of loading the graph again. It must come from the same artifact directory, keeps
+    /// ownership of the sessions, and must outlive the new engine. Internal: the tests use it to hold one copy of the weights for
+    /// engines that differ only in what happens after the graph.
+    /// </summary>
+    internal LayaEngine? SessionsOf { get; init; }
 }

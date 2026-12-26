@@ -266,7 +266,8 @@ public sealed class AllEnginesFixture : IDisposable
     private readonly Lazy<LayaEngine>[] _splitEngines;
 
     // The same two layouts loaded with the calibration file the `calibration_*` golden cases were recorded with.
-    // A file replaces the checkpoint's temperatures for every question, so those cases cannot share the engines above.
+    // A file replaces the checkpoint's temperatures for every question, so those cases cannot share the engines above. They do
+    // share their ONNX sessions: a loaded ModernBERT-large takes about 4 GB, and four of them fill a 16 GB CI runner.
     private readonly Lazy<LayaEngine>[] _calibratedEngines;
     private readonly Lazy<LayaEngine>[] _calibratedSplitEngines;
 
@@ -298,12 +299,14 @@ public sealed class AllEnginesFixture : IDisposable
                 ModelDirectory = TestArtifacts.For(checkpoint).Directory,
                 LangTemperatures = GoldenData.For(checkpoint).LangTemperatures,
                 Calibration = CalibrationFixture.Path,
+                SessionsOf = _engines[(int)checkpoint].Value,
             }));
             _calibratedSplitEngines[(int)checkpoint] = new Lazy<LayaEngine>(() => CreateMemoized(checkpoint, split: true, new LayaOptions
             {
                 ModelDirectory = TestArtifacts.For(checkpoint).SplitDirectoryOrNull!,
                 LangTemperatures = GoldenData.For(checkpoint).LangTemperatures,
                 Calibration = CalibrationFixture.Path,
+                SessionsOf = _splitEngines[(int)checkpoint].Value,
             }));
         }
     }

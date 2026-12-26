@@ -39,6 +39,7 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
     private readonly InferenceSession? _headSession;
     private readonly HfTokenizer _tokenizer;
     private readonly bool _ownsTokenizer;
+    private readonly bool _ownsSessions;
     private readonly Lock _tokenizerGate = new();
     private readonly IReadOnlyDictionary<string, ResolvedLangTemperature> _langTemperatures;
     // The temperatures the checkpoint answers with: its own, or a calibration file's (which replaces both), and the file's
@@ -50,7 +51,7 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
     private int _disposed;
 
     private LayaEngine(InferenceSession? fusedSession, InferenceSession? encoderSession,
-                       InferenceSession? headSession, HfTokenizer tokenizer, bool ownsTokenizer,
+                       InferenceSession? headSession, HfTokenizer tokenizer, bool ownsTokenizer, bool ownsSessions,
                        LayaConfig config, ModelArtifacts artifacts,
                        IReadOnlyDictionary<string, ResolvedLangTemperature> langTemperatures,
                        CalibrationPayload? calibration, HookSettings hookSettings)
@@ -64,6 +65,7 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
         _headSession = headSession;
         _tokenizer = tokenizer;
         _ownsTokenizer = ownsTokenizer;
+        _ownsSessions = ownsSessions;
         Config = config;
         Artifacts = artifacts;
         _langTemperatures = langTemperatures;
@@ -142,7 +144,13 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
         HfTokenizer? tokenizer = null;
         try
         {
-            if (artifacts.Layout == LayaArtifactLayout.Fused)
+            if (options.SessionsOf is { } owner)
+            {
+                if (artifacts.Directory != owner.Artifacts.Directory)
+                    throw new ArgumentException(
+                        $"cannot run '{artifacts.Directory}' on the sessions of '{owner.Artifacts.Directory}'", nameof(options));
+            }
+            else if (artifacts.Layout == LayaArtifactLayout.Fused)
             {
                 // The path must point at model.onnx inside its own directory: this checkpoint is
                 // in ONNX external-data format and the runtime resolves the ~1.3 GB
@@ -163,8 +171,9 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
             if (!string.IsNullOrEmpty(options.Calibration))
                 calibration = CalibrationFile.Load(options.Calibration);
 
-            return new LayaEngine(fusedSession, encoderSession, headSession,
-                tokenizer, ownsTokenizer: true, config, artifacts, langTemperatures, calibration, hookSettings);
+            return new LayaEngine(options.SessionsOf?._fusedSession ?? fusedSession,
+                options.SessionsOf?._encoderSession ?? encoderSession, options.SessionsOf?._headSession ?? headSession,
+                tokenizer, ownsTokenizer: true, ownsSessions: options.SessionsOf is null, config, artifacts, langTemperatures, calibration, hookSettings);
         }
         catch
         {
@@ -665,6 +674,7 @@ public sealed partial class LayaEngine : IDisposable, ILayaLongLangPredictor, IL
         // multiple threads race to dispose.
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         if (_ownsTokenizer && _tokenizer is IDisposable disposable) disposable.Dispose();
+        if (!_ownsSessions) return;
         _fusedSession?.Dispose();
         _encoderSession?.Dispose();
         _headSession?.Dispose();
